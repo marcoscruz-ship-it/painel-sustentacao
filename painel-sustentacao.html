@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <title>Visão Geral Sustentação - Agrotis SEM</title>
+    <link rel="icon" href="data:,">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #161a1d;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1d2125;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 5px solid #22a06b;
+            margin-bottom: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .header h1 { margin: 0; font-size: 21px; color: #fff; }
+        .status-bar { font-size: 13px; color: #9fadbc; margin-top: 4px; }
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .btn-green { background: #22a06b; color: #fff; }
+        .btn-blue { background: #1d7afc; color: #fff; }
+        .btn-purple { background: #8270db; color: #fff; }
+        .btn-gray { background: #2c333a; color: #e2e8f0; }
+        .btn-limpar { background: #2c333a; color: #9fadbc; border: 1px solid #3c454f; }
+        .btn-limpar:hover { color: #fff; }
+        .config-box {
+            background-color: #1d2125;
+            border: 1px solid #579dff;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .config-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.5fr auto;
+            gap: 12px;
+            align-items: end;
+            margin-top: 10px;
+        }
+        .filters-panel {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(140px, 1fr)) 2fr auto;
+            gap: 12px;
+            align-items: end;
+            background-color: #1d2125;
+            padding: 14px 20px;
+            border-radius: 8px;
+            border: 1px solid #2c333a;
+            margin-bottom: 12px;
+        }
+        .collapsible-box {
+            background-color: #1d2125;
+            border-radius: 8px;
+            border: 1px solid #2c333a;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .collapsible-toggle {
+            width: 100%;
+            background: #22272b;
+            color: #e2e8f0;
+            border: none;
+            padding: 10px 18px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .collapsible-toggle:hover { background: #282e33; color: #fff; }
+        .collapsible-content {
+            display: none;
+            padding: 12px 20px;
+            border-top: 1px solid #2c333a;
+        }
+        .collapsible-content.open { display: block; }
+        .options-row {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+        .options-row label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: #e2e8f0;
+            font-size: 13px;
+        }
+        .options-row select { width: auto; padding: 5px 8px; }
+        .jql-inner { display: flex; flex-direction: column; gap: 4px; }
+        .filter-item { display: flex; flex-direction: column; gap: 4px; }
+        label { font-size: 12px; color: #9fadbc; }
+        input, select {
+            padding: 8px 10px;
+            background: #161a1d;
+            border: 1px solid #2c333a;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 13px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .card {
+            background-color: #1d2125;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border: 1px solid #2c333a;
+        }
+        .card h3 { margin: 0 0 6px 0; font-size: 11px; color: #9fadbc; text-transform: uppercase; }
+        .card .number { font-size: 22px; font-weight: bold; }
+        .card .sub { font-size: 12px; color: #9fadbc; margin-top: 4px; }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .charts-grid-2 {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        .chart-box {
+            background-color: #1d2125;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #2c333a;
+        }
+        .chart-box h3 { margin: 0 0 10px 0; font-size: 14px; color: #fff; }
+        .chart-hint { font-size: 11px; color: #9fadbc; margin-bottom: 8px; }
+        .chart-wrap { position: relative; height: 245px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1d2125;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px 13px;
+            text-align: left;
+            border-bottom: 1px solid #2c333a;
+            font-size: 13px;
+        }
+        th { background-color: #22272b; color: #9fadbc; font-weight: 600; }
+        tr:hover { background-color: #22272b; }
+        .aging-alta { color: #ff8f73; font-weight: bold; }
+        a { color: #579dff; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+        @media (max-width: 1300px) {
+            .filters-panel { grid-template-columns: repeat(3, 1fr); }
+            .cards { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 1100px) {
+            .charts-grid, .charts-grid-2, .cards, .config-grid, .filters-panel { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <h1>🌱 Sustentação SEM — Visão Geral & Comparativo Mensal</h1>
+            <div class="status-bar" id="ultima-atualizacao">A aguardar configuração...</div>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-gray" id="btn-config">⚙️ Configurar Acesso</button>
+            <button class="btn btn-purple" id="btn-resumo">📋 Copiar Resumo</button>
+            <button class="btn btn-blue" id="btn-csv">📥 Exportar CSV</button>
+            <button class="btn btn-green" id="btn-atualizar">🔄 Atualizar Agora</button>
+        </div>
+    </div>
+
+    <div class="config-box" id="config-box">
+        <strong style="color: #579dff;">🔐 Ligação ao Jira da Agrotis</strong>
+        <div class="config-grid">
+            <div>
+                <label>URL do Jira</label>
+                <input type="text" id="cfg-url" value="https://agrotis.atlassian.net">
+            </div>
+            <div>
+                <label>O seu E-mail</label>
+                <input type="email" id="cfg-email" placeholder="seu.nome@agrotis.com">
+            </div>
+            <div>
+                <label>API Token (Atlassian)</label>
+                <input type="password" id="cfg-token" placeholder="Cole o token aqui">
+            </div>
+            <div>
+                <button class="btn btn-green" id="btn-salvar">Guardar e Ligar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="filters-panel">
+        <div class="filter-item">
+            <label>Período</label>
+            <select id="filtro-periodo">
+                <option value="3">Últimos 3 meses</option>
+                <option value="6" selected>Últimos 6 meses</option>
+                <option value="12">Últimos 12 meses</option>
+                <option value="all">Todo o período carregado</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label>Mês específico</label>
+            <select id="filtro-mes">
+                <option value="all">Todos os meses</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label>Cliente (pai ou completo)</label>
+            <select id="filtro-cliente">
+                <option value="all">Todos os clientes</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label>Assunto / Funcionalidade (pai ou completo)</label>
+            <select id="filtro-assunto">
+                <option value="all">Todos os assuntos</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label>Status</label>
+            <select id="filtro-status">
+                <option value="all">Todos os status</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label>Pesquisar por Ticket ou Resumo</label>
+            <input type="text" id="filtro-busca" placeholder="Ex.: AGROSEM-2283 ou colheita...">
+        </div>
+        <div class="filter-item">
+            <label>&nbsp;</label>
+            <button class="btn btn-limpar" id="btn-limpar">Limpar filtros</button>
+        </div>
+    </div>
+
+    <div class="collapsible-box">
+        <button type="button" class="collapsible-toggle" data-target="box-opcoes-exibicao">
+            <span>🎛️ Opções de exibição (cascata, "Não informado" e chamados em aberto)</span>
+            <span id="seta-box-opcoes-exibicao">▾</span>
+        </button>
+        <div class="collapsible-content" id="box-opcoes-exibicao">
+            <div class="options-row">
+                <label>
+                    <input type="checkbox" id="opt-ocultar-nao-info">
+                    Ocultar "Não informado" nos rankings
+                </label>
+                <label>
+                    Nível cascata:
+                    <select id="opt-nivel-cascata">
+                        <option value="completo" selected>Completo (Pai - Filho)</option>
+                        <option value="pai">Apenas módulo / grupo pai</option>
+                    </select>
+                </label>
+                <label>
+                    <input type="checkbox" id="opt-apenas-abertos">
+                    Destacar/filtrar apenas chamados ainda não concluídos
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="collapsible-box">
+        <button type="button" class="collapsible-toggle" data-target="box-consulta-jql">
+            <span>🔎 Consulta JQL (apenas Sustentação, sem subtarefas)</span>
+            <span id="seta-box-consulta-jql">▾</span>
+        </button>
+        <div class="collapsible-content" id="box-consulta-jql">
+            <div class="jql-inner">
+                <label>Consulta JQL</label>
+                <input type="text" id="cfg-jql" value='project in (13738) AND type IN (Incidente, Sustentação, "Estória com Bug", "Dúvidas e Perguntas") AND issuetype not in subTaskIssueTypes() ORDER BY created DESC'>
+            </div>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Chamados Filtrados</h3>
+            <div class="number" id="kpi-total">-</div>
+            <div class="sub" id="kpi-mom">Variação MoM: -</div>
+        </div>
+        <div class="card">
+            <h3>Mês com Maior Volume</h3>
+            <div class="number" id="kpi-top-mes" style="font-size: 19px; color: #579dff;">-</div>
+            <div class="sub">No período base</div>
+        </div>
+        <div class="card">
+            <h3>Principal Cliente</h3>
+            <div class="number" id="kpi-top-cliente" style="font-size: 19px; color: #4bce97;">-</div>
+            <div class="sub">Mais chamados abertos</div>
+        </div>
+        <div class="card">
+            <h3>Assunto que Mais Pega</h3>
+            <div class="number" id="kpi-top-assunto" style="font-size: 19px; color: #ff8f73;">-</div>
+            <div class="sub">Maior recorrência</div>
+        </div>
+        <div class="card">
+            <h3>Aging Médio (Abertos)</h3>
+            <div class="number" id="kpi-aging" style="font-size: 19px; color: #f5cd47;">-</div>
+            <div class="sub" id="kpi-abertos-qtd">0 em aberto</div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-box">
+            <h3>📅 Evolução Mês a Mês</h3>
+            <div class="chart-hint">Clique numa barra para filtrar por mês</div>
+            <div class="chart-wrap"><canvas id="chartMes"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>🏢 Clientes que Mais Abriram</h3>
+            <div class="chart-hint">Clique numa barra para filtrar por cliente</div>
+            <div class="chart-wrap"><canvas id="chartCliente"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>🧩 Assuntos / Módulos que Mais Pegam</h3>
+            <div class="chart-hint">Clique numa barra para filtrar por assunto</div>
+            <div class="chart-wrap"><canvas id="chartAssunto"></canvas></div>
+        </div>
+    </div>
+
+    <div class="charts-grid-2">
+        <div class="chart-box">
+            <h3>📈 Comparativo Mensal dos Top 4 Assuntos</h3>
+            <div class="chart-hint">Evolução mês a mês dos assuntos mais recorrentes</div>
+            <div class="chart-wrap"><canvas id="chartTendenciaAssunto"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>📌 Chamados por Status</h3>
+            <div class="chart-hint">Clique numa barra para filtrar por status</div>
+            <div class="chart-wrap"><canvas id="chartStatus"></canvas></div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ticket</th>
+                <th>Mês</th>
+                <th>Cliente</th>
+                <th>Assunto</th>
+                <th>Resumo</th>
+                <th>Responsável</th>
+                <th>Status</th>
+                <th>Idade (dias)</th>
+            </tr>
+        </thead>
+        <tbody id="tabela-chamados">
+            <tr><td colspan="8" style="text-align:center;">Carregando dados...</td></tr>
+        </tbody>
+    </table>
+
+    <script>
+        var JQL_PADRAO = 'project in (13738) AND type IN (Incidente, Sustentação, "Estória com Bug", "Dúvidas e Perguntas") AND issuetype not in subTaskIssueTypes() ORDER BY created DESC';
+        var CAMPO_CLIENTE = "customfield_11737";
+        var CAMPO_ASSUNTO = "customfield_12917";
+        var CACHE_KEY = "jira_sustentacao_cache_v1";
+
+        var todasIssues = [];
+        var ultimosFiltrados = [];
+        var ultimoResumoTexto = "";
+        var chartMes = null;
+        var chartCliente = null;
+        var chartAssunto = null;
+        var chartTendenciaAssunto = null;
+        var chartStatus = null;
+
+        var PALETA_LINHAS = ["#579dff", "#4bce97", "#ff8f73", "#f5cd47"];
+
+        document.querySelectorAll(".collapsible-toggle").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                var targetId = btn.getAttribute("data-target");
+                var content = document.getElementById(targetId);
+                var seta = document.getElementById("seta-" + targetId);
+                if (!content) return;
+                var aberto = content.classList.toggle("open");
+                if (seta) seta.textContent = aberto ? "▴" : "▾";
+            });
+        });
+
+        function toggleConfig() {
+            var box = document.getElementById("config-box");
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        }
+
+        function salvarConfig() {
+            var url = document.getElementById("cfg-url").value.trim().replace(/\/$/, "");
+            var email = document.getElementById("cfg-email").value.trim();
+            var token = document.getElementById("cfg-token").value.trim();
+            var jql = document.getElementById("cfg-jql").value.trim() || JQL_PADRAO;
+
+            if (!url || !email || !token) {
+                alert("Preencha URL, E-mail e API Token.");
+                return;
+            }
+
+            localStorage.setItem("jira_url", url);
+            localStorage.setItem("jira_email", email);
+            localStorage.setItem("jira_token", token);
+            localStorage.setItem("jira_jql", jql);
+
+            document.getElementById("config-box").style.display = "none";
+            buscarChamados();
+        }
+
+        function obterNiveisCascata(valor, padrao) {
+            if (!valor) return { completo: padrao, pai: padrao };
+            if (typeof valor === "string") {
+                var limpo = valor.trim() || padrao;
+                var partesStr = limpo.split(" - ");
+                return { completo: limpo, pai: partesStr[0].trim() || padrao };
+            }
+            if (Array.isArray(valor) && valor.length > 0) {
+                return obterNiveisCascata(valor[0], padrao);
+            }
+            if (typeof valor === "object") {
+                var principal = valor.value || valor.name || "";
+                var filho = (valor.child && (valor.child.value || valor.child.name)) || "";
+                var p = String(principal || filho || "").trim() || padrao;
+                var c = (principal && filho) ? (String(principal).trim() + " - " + String(filho).trim()) : p;
+                return { completo: c, pai: p };
+            }
+            return { completo: padrao, pai: padrao };
+        }
+
+        function lerCampoCascata(valor, padrao) {
+            var niveis = obterNiveisCascata(valor, padrao);
+            var modo = document.getElementById("opt-nivel-cascata").value;
+            return modo === "pai" ? niveis.pai : niveis.completo;
+        }
+
+        function extrairCliente(fields) {
+            return lerCampoCascata(fields ? fields[CAMPO_CLIENTE] : null, "Não informado");
+        }
+
+        function extrairAssunto(fields) {
+            return lerCampoCascata(fields ? fields[CAMPO_ASSUNTO] : null, "Não informado");
+        }
+
+        function correspondeFiltroCascata(fields, campoId, selecionado) {
+            if (selecionado === "all") return true;
+            var n = obterNiveisCascata(fields ? fields[campoId] : null, "Não informado");
+            return n.completo === selecionado || n.pai === selecionado;
+        }
+
+        function extrairResponsavel(fields) {
+            if (fields && fields.assignee && fields.assignee.displayName) {
+                return fields.assignee.displayName;
+            }
+            return "Sem responsável";
+        }
+
+        function ehConcluido(statusNome) {
+            var s = (statusNome || "").toLowerCase();
+            return s.indexOf("conclu") !== -1 || s.indexOf("resolv") !== -1 || s.indexOf("fechad") !== -1 || s.indexOf("cancel") !== -1 || s.indexOf("done") !== -1;
+        }
+
+        function calcularIdadeDias(dataIso) {
+            if (!dataIso) return 0;
+            var diff = Date.now() - new Date(dataIso).getTime();
+            return Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+        }
+
+        function chaveMes(dataIso) {
+            var d = new Date(dataIso);
+            var ano = d.getFullYear();
+            var mes = String(d.getMonth() + 1).padStart(2, "0");
+            return ano + "-" + mes;
+        }
+
+        function chaveMesAtual() {
+            var hoje = new Date();
+            return hoje.getFullYear() + "-" + String(hoje.getMonth() + 1).padStart(2, "0");
+        }
+
+        function rotuloMes(chave) {
+            var partes = chave.split("-");
+            var meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+            var idx = parseInt(partes[1], 10) - 1;
+            return (meses[idx] || partes[1]) + "/" + partes[0].slice(-2);
+        }
+
+        function topEntradas(mapa, limite, ocultarNaoInfo) {
+            return Object.keys(mapa)
+                .filter(function(k) {
+                    if (!ocultarNaoInfo) return true;
+                    return k !== "Não informado" && k !== "Sem responsável";
+                })
+                .map(function(k) { return { chave: k, qtd: mapa[k] }; })
+                .sort(function(a, b) { return b.qtd - a.qtd; })
+                .slice(0, limite);
+        }
+
+        function alternarFiltroSelect(selectId, valor) {
+            var sel = document.getElementById(selectId);
+            if (!sel) return;
+            sel.value = (sel.value === valor) ? "all" : valor;
+            aplicarFiltrosERenderizar();
+        }
+
+        function renderGraficoBarra(instancia, canvasId, labels, dados, cor, onCliqueLabel) {
+            if (instancia) instancia.destroy();
+            var ctx = document.getElementById(canvasId).getContext("2d");
+            return new Chart(ctx, {
+                type: "bar",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Chamados",
+                        data: dados,
+                        backgroundColor: cor,
+                        borderColor: cor,
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    onClick: function(evt, elements) {
+                        if (elements && elements.length > 0 && onCliqueLabel) {
+                            var idx = elements[0].index;
+                            onCliqueLabel(labels[idx]);
+                        }
+                    },
+                    scales: {
+                        x: { ticks: { color: "#9fadbc", font: { size: 11 } }, grid: { color: "#2c333a" } },
+                        y: { beginAtZero: true, ticks: { color: "#9fadbc", precision: 0 }, grid: { color: "#2c333a" } }
+                    }
+                }
+            });
+        }
+
+        function renderGraficoLinhas(instancia, canvasId, mesesChaves, topAssuntosLista, baseIssues) {
+            if (instancia) instancia.destroy();
+            var ctx = document.getElementById(canvasId).getContext("2d");
+
+            var datasets = topAssuntosLista.map(function(item, idx) {
+                var serie = mesesChaves.map(function(m) {
+                    return baseIssues.filter(function(it) {
+                        var f = it.fields || {};
+                        return f.created && chaveMes(f.created) === m && extrairAssunto(f) === item.chave;
+                    }).length;
+                });
+                var cor = PALETA_LINHAS[idx % PALETA_LINHAS.length];
+                return {
+                    label: item.chave,
+                    data: serie,
+                    borderColor: cor,
+                    backgroundColor: cor,
+                    tension: 0.25,
+                    fill: false
+                };
+            });
+
+            return new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: mesesChaves.map(rotuloMes),
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: "#e2e8f0", boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: "#9fadbc", font: { size: 11 } }, grid: { color: "#2c333a" } },
+                        y: { beginAtZero: true, ticks: { color: "#9fadbc", precision: 0 }, grid: { color: "#2c333a" } }
+                    }
+                }
+            });
+        }
+
+        function preencherSelectOrdenado(selectId, valores, rotuloPadrao, formatador) {
+            var sel = document.getElementById(selectId);
+            var atual = sel.value;
+            var unicos = Object.keys(valores).sort();
+            sel.innerHTML = '<option value="all">' + rotuloPadrao + '</option>';
+            unicos.forEach(function(v) {
+                var texto = formatador ? formatador(v) : v;
+                sel.innerHTML += '<option value="' + v.replace(/"/g, "&quot;") + '">' + texto + '</option>';
+            });
+            if (valores[atual]) sel.value = atual;
+            else sel.value = "all";
+        }
+
+        function limparFiltros() {
+            document.getElementById("filtro-periodo").value = "6";
+            document.getElementById("filtro-mes").value = "all";
+            document.getElementById("filtro-cliente").value = "all";
+            document.getElementById("filtro-assunto").value = "all";
+            document.getElementById("filtro-status").value = "all";
+            document.getElementById("filtro-busca").value = "";
+            document.getElementById("opt-apenas-abertos").checked = false;
+            aplicarFiltrosERenderizar();
+        }
+
+        function copiarResumo() {
+            if (!ultimoResumoTexto) {
+                alert("Ainda não há dados carregados para resumir.");
+                return;
+            }
+            var btn = document.getElementById("btn-resumo");
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ultimoResumoTexto).then(function() {
+                    var orig = btn.innerText;
+                    btn.innerText = "✅ Copiado!";
+                    setTimeout(function() { btn.innerText = orig; }, 1800);
+                });
+            } else {
+                alert(ultimoResumoTexto);
+            }
+        }
+
+        function exportarCSV() {
+            if (!ultimosFiltrados || ultimosFiltrados.length === 0) {
+                alert("Não há dados filtrados para exportar.");
+                return;
+            }
+            var linhas = [["Ticket", "Mes", "Cliente", "Assunto", "Resumo", "Responsavel", "Status", "Idade_Dias"]];
+            ultimosFiltrados.forEach(function(it) {
+                var f = it.fields || {};
+                var m = f.created ? rotuloMes(chaveMes(f.created)) : "-";
+                var idade = calcularIdadeDias(f.created);
+                var row = [
+                    it.key || "",
+                    m,
+                    extrairCliente(f),
+                    extrairAssunto(f),
+                    (f.summary || "").replace(/[\r\n]+/g, " "),
+                    extrairResponsavel(f),
+                    f.status ? f.status.name : "-",
+                    idade
+                ].map(function(c) {
+                    return '"' + String(c).replace(/"/g, '""') + '"';
+                });
+                linhas.push(row);
+            });
+
+            var csvContent = "\uFEFF" + linhas.map(function(r) { return r.join(";"); }).join("\n");
+            var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            var link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "sustentacao-agrosem-" + new Date().toISOString().slice(0, 10) + ".csv";
+            link.click();
+        }
+
+        function calcularMoMJusto(baseIssues, mesesOrdenados, mapaMesBase) {
+            if (mesesOrdenados.length < 2) return "Variação MoM: -";
+            var ultimoM = mesesOrdenados[mesesOrdenados.length - 1];
+            var penultimoM = mesesOrdenados[mesesOrdenados.length - 2];
+            var mesCorrido = chaveMesAtual();
+
+            if (ultimoM === mesCorrido) {
+                var hoje = new Date();
+                var diaCorte = hoje.getDate();
+
+                var qtdAtualAteDia = baseIssues.filter(function(it) {
+                    if (!it.fields || !it.fields.created) return false;
+                    var d = new Date(it.fields.created);
+                    return chaveMes(it.fields.created) === ultimoM && d.getDate() <= diaCorte;
+                }).length;
+
+                var qtdAnteriorAteDia = baseIssues.filter(function(it) {
+                    if (!it.fields || !it.fields.created) return false;
+                    var d = new Date(it.fields.created);
+                    return chaveMes(it.fields.created) === penultimoM && d.getDate() <= diaCorte;
+                }).length;
+
+                var totalAnterior = mapaMesBase[penultimoM] || 0;
+                var diffParcial = qtdAtualAteDia - qtdAnteriorAteDia;
+                var pctParcial = qtdAnteriorAteDia > 0 ? Math.round((diffParcial / qtdAnteriorAteDia) * 100) : 100;
+                var sinalParcial = diffParcial > 0 ? "+" : "";
+
+                return rotuloMes(ultimoM) + " até dia " + diaCorte + " vs " + rotuloMes(penultimoM) + " (até dia " + diaCorte + "): " +
+                    sinalParcial + diffParcial + " (" + sinalParcial + pctParcial + "%) • " + rotuloMes(penultimoM) + " fechou com " + totalAnterior;
+            }
+
+            var vAtual = mapaMesBase[ultimoM] || 0;
+            var vAnt = mapaMesBase[penultimoM] || 0;
+            var diff = vAtual - vAnt;
+            var pct = vAnt > 0 ? Math.round((diff / vAnt) * 100) : 100;
+            var sinal = diff > 0 ? "+" : "";
+            return rotuloMes(ultimoM) + " vs " + rotuloMes(penultimoM) + ": " + sinal + diff + " (" + sinal + pct + "%)";
+        }
+
+        function aplicarFiltrosERenderizar() {
+            var url = localStorage.getItem("jira_url") || document.getElementById("cfg-url").value || "https://agrotis.atlassian.net";
+            var periodo = document.getElementById("filtro-periodo").value;
+            var ocultarNaoInfo = document.getElementById("opt-ocultar-nao-info").checked;
+            var apenasAbertos = document.getElementById("opt-apenas-abertos").checked;
+
+            var base = todasIssues.filter(function(it) {
+                var tipo = (it.fields && it.fields.issuetype && it.fields.issuetype.name || "").toLowerCase();
+                return tipo.indexOf("subtask") === -1 && tipo.indexOf("sub-tarefa") === -1 && tipo.indexOf("subtarefa") === -1;
+            });
+
+            if (periodo !== "all") {
+                var mesesAtras = parseInt(periodo, 10);
+                var corte = new Date();
+                corte.setMonth(corte.getMonth() - mesesAtras);
+                base = base.filter(function(it) {
+                    return it.fields && it.fields.created && new Date(it.fields.created) >= corte;
+                });
+            }
+
+            var mesesSet = {};
+            var clientesOpcoesSet = {};
+            var assuntosOpcoesSet = {};
+            var statusSet = {};
+
+            base.forEach(function(it) {
+                var f = it.fields || {};
+                if (f.created) mesesSet[chaveMes(f.created)] = true;
+                var nCli = obterNiveisCascata(f[CAMPO_CLIENTE], "Não informado");
+                clientesOpcoesSet[nCli.completo] = true;
+                clientesOpcoesSet[nCli.pai] = true;
+
+                var nAss = obterNiveisCascata(f[CAMPO_ASSUNTO], "Não informado");
+                assuntosOpcoesSet[nAss.completo] = true;
+                assuntosOpcoesSet[nAss.pai] = true;
+
+                statusSet[f.status ? f.status.name : "Sem status"] = true;
+            });
+
+            preencherSelectOrdenado("filtro-mes", mesesSet, "Todos os meses", rotuloMes);
+            preencherSelectOrdenado("filtro-cliente", clientesOpcoesSet, "Todos os clientes");
+            preencherSelectOrdenado("filtro-assunto", assuntosOpcoesSet, "Todos os assuntos");
+            preencherSelectOrdenado("filtro-status", statusSet, "Todos os status");
+
+            var mesSelecionado = document.getElementById("filtro-mes").value;
+            var clienteSelecionado = document.getElementById("filtro-cliente").value;
+            var assuntoSelecionado = document.getElementById("filtro-assunto").value;
+            var statusSelecionado = document.getElementById("filtro-status").value;
+            var termoBusca = document.getElementById("filtro-busca").value.trim().toLowerCase();
+
+            var filtrados = base.filter(function(it) {
+                var f = it.fields || {};
+                var m = f.created ? chaveMes(f.created) : "";
+                var status = f.status ? f.status.name : "Sem status";
+                var key = (it.key || "").toLowerCase();
+                var resumo = (f.summary || "").toLowerCase();
+
+                if (mesSelecionado !== "all" && m !== mesSelecionado) return false;
+                if (!correspondeFiltroCascata(f, CAMPO_CLIENTE, clienteSelecionado)) return false;
+                if (!correspondeFiltroCascata(f, CAMPO_ASSUNTO, assuntoSelecionado)) return false;
+                if (statusSelecionado !== "all" && status !== statusSelecionado) return false;
+                if (apenasAbertos && ehConcluido(status)) return false;
+                if (termoBusca && key.indexOf(termoBusca) === -1 && resumo.indexOf(termoBusca) === -1) return false;
+                return true;
+            });
+
+            ultimosFiltrados = filtrados;
+
+            var mapaMesBase = {};
+            base.forEach(function(it) {
+                if (it.fields && it.fields.created) {
+                    var m = chaveMes(it.fields.created);
+                    mapaMesBase[m] = (mapaMesBase[m] || 0) + 1;
+                }
+            });
+
+            var mapaMesFiltrado = {};
+            var mapaCliente = {};
+            var mapaAssunto = {};
+            var mapaStatus = {};
+            var somaIdadeAbertos = 0;
+            var qtdAbertos = 0;
+
+            var tabela = document.getElementById("tabela-chamados");
+            tabela.innerHTML = "";
+
+            filtrados.forEach(function(it) {
+                var f = it.fields || {};
+                var m = f.created ? chaveMes(f.created) : "-";
+                var cliente = extrairCliente(f);
+                var assunto = extrairAssunto(f);
+                var responsavel = extrairResponsavel(f);
+                var status = f.status ? f.status.name : "Sem status";
+                var idade = calcularIdadeDias(f.created);
+                var aberto = !ehConcluido(status);
+
+                if (m !== "-") mapaMesFiltrado[m] = (mapaMesFiltrado[m] || 0) + 1;
+                mapaCliente[cliente] = (mapaCliente[cliente] || 0) + 1;
+                mapaAssunto[assunto] = (mapaAssunto[assunto] || 0) + 1;
+                mapaStatus[status] = (mapaStatus[status] || 0) + 1;
+
+                if (aberto) {
+                    qtdAbertos++;
+                    somaIdadeAbertos += idade;
+                }
+
+                var classeIdade = (aberto && idade >= 30) ? ' class="aging-alta"' : "";
+
+                tabela.innerHTML +=
+                    "<tr>" +
+                        '<td><a href="' + url + '/browse/' + it.key + '" target="_blank">' + it.key + "</a></td>" +
+                        "<td>" + (m !== "-" ? rotuloMes(m) : "-") + "</td>" +
+                        "<td>" + cliente + "</td>" +
+                        "<td>" + assunto + "</td>" +
+                        "<td>" + (f.summary || "") + "</td>" +
+                        "<td>" + responsavel + "</td>" +
+                        "<td>" + status + "</td>" +
+                        "<td" + classeIdade + ">" + idade + "d</td>" +
+                    "</tr>";
+            });
+
+            if (filtrados.length === 0) {
+                tabela.innerHTML = '<tr><td colspan="8" style="text-align:center;">Nenhum chamado encontrado para os filtros/pesquisa atuais.</td></tr>';
+            }
+
+            var mesesOrdenados = Object.keys(mapaMesBase).sort();
+            var topMes = topEntradas(mapaMesBase, 1, false)[0];
+            var topCli = topEntradas(mapaCliente, 1, ocultarNaoInfo)[0];
+            var topAss = topEntradas(mapaAssunto, 1, ocultarNaoInfo)[0];
+
+            var momTexto = calcularMoMJusto(base, mesesOrdenados, mapaMesBase);
+            var mediaAging = qtdAbertos > 0 ? Math.round(somaIdadeAbertos / qtdAbertos) : 0;
+
+            document.getElementById("kpi-total").innerText = filtrados.length;
+            document.getElementById("kpi-mom").innerText = momTexto;
+            document.getElementById("kpi-top-mes").innerText = topMes ? (rotuloMes(topMes.chave) + " (" + topMes.qtd + ")") : "-";
+            document.getElementById("kpi-top-cliente").innerText = topCli ? (topCli.chave + " (" + topCli.qtd + ")") : "-";
+            document.getElementById("kpi-top-assunto").innerText = topAss ? (topAss.chave + " (" + topAss.qtd + ")") : "-";
+            document.getElementById("kpi-aging").innerText = qtdAbertos > 0 ? (mediaAging + " dias") : "0 dias";
+            document.getElementById("kpi-abertos-qtd").innerText = qtdAbertos + " em aberto no filtro";
+
+            var topClientesLista = topEntradas(mapaCliente, 6, ocultarNaoInfo);
+            var topAssuntosLista = topEntradas(mapaAssunto, 6, ocultarNaoInfo);
+
+            ultimoResumoTexto =
+                "📊 Resumo Sustentação SEM\n" +
+                "• Chamados filtrados: " + filtrados.length + "\n" +
+                "• Comparativo: " + momTexto + "\n" +
+                "• Top clientes: " + (topClientesLista.slice(0, 3).map(function(x) { return x.chave + " (" + x.qtd + ")"; }).join(", ") || "-") + "\n" +
+                "• Top assuntos: " + (topAssuntosLista.slice(0, 3).map(function(x) { return x.chave + " (" + x.qtd + ")"; }).join(", ") || "-") + "\n" +
+                "• Em aberto: " + qtdAbertos + " (aging médio: " + mediaAging + " dias)";
+
+            var mapaChavePorRotulo = {};
+            mesesOrdenados.forEach(function(m) { mapaChavePorRotulo[rotuloMes(m)] = m; });
+
+            chartMes = renderGraficoBarra(
+                chartMes,
+                "chartMes",
+                mesesOrdenados.map(rotuloMes),
+                mesesOrdenados.map(function(m) { return mapaMesFiltrado[m] || 0; }),
+                "#579dff",
+                function(rotulo) {
+                    if (mapaChavePorRotulo[rotulo]) alternarFiltroSelect("filtro-mes", mapaChavePorRotulo[rotulo]);
+                }
+            );
+
+            chartCliente = renderGraficoBarra(
+                chartCliente,
+                "chartCliente",
+                topClientesLista.map(function(x) { return x.chave; }),
+                topClientesLista.map(function(x) { return x.qtd; }),
+                "#22a06b",
+                function(clienteLabel) { alternarFiltroSelect("filtro-cliente", clienteLabel); }
+            );
+
+            chartAssunto = renderGraficoBarra(
+                chartAssunto,
+                "chartAssunto",
+                topAssuntosLista.map(function(x) { return x.chave; }),
+                topAssuntosLista.map(function(x) { return x.qtd; }),
+                "#e2483d",
+                function(assuntoLabel) { alternarFiltroSelect("filtro-assunto", assuntoLabel); }
+            );
+
+            var top4Assuntos = topEntradas(mapaAssunto, 4, ocultarNaoInfo);
+            chartTendenciaAssunto = renderGraficoLinhas(
+                chartTendenciaAssunto,
+                "chartTendenciaAssunto",
+                mesesOrdenados,
+                top4Assuntos,
+                base
+            );
+
+            var topStatusLista = topEntradas(mapaStatus, 7, false);
+            chartStatus = renderGraficoBarra(
+                chartStatus,
+                "chartStatus",
+                topStatusLista.map(function(x) { return x.chave; }),
+                topStatusLista.map(function(x) { return x.qtd; }),
+                "#9f8fef",
+                function(statusLabel) { alternarFiltroSelect("filtro-status", statusLabel); }
+            );
+        }
+
+        function buscarChamados() {
+            var url = (localStorage.getItem("jira_url") || document.getElementById("cfg-url").value || "").trim();
+            var email = (localStorage.getItem("jira_email") || document.getElementById("cfg-email").value || "").trim();
+            var token = (localStorage.getItem("jira_token") || document.getElementById("cfg-token").value || "").trim();
+            var jql = document.getElementById("cfg-jql").value.trim() || JQL_PADRAO;
+
+            document.getElementById("ultima-atualizacao").innerText = "A sincronizar com o Jira...";
+
+            fetch("/api/jira", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ url: url, email: email, token: token, jql: jql })
+            })
+            .then(function(resp) {
+                return resp.json().then(function(data) {
+                    if (!resp.ok || data.error) {
+                        throw new Error(data.error || ("Erro " + resp.status));
+                    }
+                    return data.issues || [];
+                });
+            })
+            .then(function(issues) {
+                todasIssues = issues;
+                var agoraStr = new Date().toLocaleTimeString("pt-PT");
+                try {
+                    localStorage.setItem(CACHE_KEY, JSON.stringify({
+                        salvoEm: agoraStr,
+                        issues: issues
+                    }));
+                } catch (e) {}
+                document.getElementById("ultima-atualizacao").innerText =
+                    "Atualizado às " + agoraStr + " • Base carregada: " + todasIssues.length + " itens";
+                aplicarFiltrosERenderizar();
+            })
+            .catch(function(err) {
+                document.getElementById("ultima-atualizacao").innerText = "A aguardar configuração...";
+                if (!token) {
+                    document.getElementById("config-box").style.display = "block";
+                }
+                document.getElementById("tabela-chamados").innerHTML =
+                    '<tr><td colspan="8" style="color:#ff8f73;text-align:center;">⚠️ ' + err.message + '</td></tr>';
+            });
+        }
+
+        document.getElementById("btn-config").addEventListener("click", toggleConfig);
+        document.getElementById("btn-atualizar").addEventListener("click", buscarChamados);
+        document.getElementById("btn-salvar").addEventListener("click", salvarConfig);
+        document.getElementById("btn-limpar").addEventListener("click", limparFiltros);
+        document.getElementById("btn-csv").addEventListener("click", exportarCSV);
+        document.getElementById("btn-resumo").addEventListener("click", copiarResumo);
+
+        document.getElementById("filtro-periodo").addEventListener("change", aplicarFiltrosERenderizar);
+        document.getElementById("filtro-mes").addEventListener("change", aplicarFiltrosERenderizar);
+        document.getElementById("filtro-cliente").addEventListener("change", aplicarFiltrosERenderizar);
+        document.getElementById("filtro-assunto").addEventListener("change", aplicarFiltrosERenderizar);
+        document.getElementById("filtro-status").addEventListener("change", aplicarFiltrosERenderizar);
+        document.getElementById("filtro-busca").addEventListener("input", aplicarFiltrosERenderizar);
+
+        document.getElementById("opt-ocultar-nao-info").addEventListener("change", aplicarFiltrosERenderizar);
+        document.getElementById("opt-nivel-cascata").addEventListener("change", aplicarFiltrosERenderizar);
+        document.getElementById("opt-apenas-abertos").addEventListener("change", aplicarFiltrosERenderizar);
+
+        document.getElementById("cfg-jql").addEventListener("change", function() {
+            var novoJql = this.value.trim() || JQL_PADRAO;
+            this.value = novoJql;
+            localStorage.setItem("jira_jql", novoJql);
+            buscarChamados();
+        });
+
+        window.addEventListener("load", function() {
+            if (localStorage.getItem("jira_url")) document.getElementById("cfg-url").value = localStorage.getItem("jira_url");
+            if (localStorage.getItem("jira_email")) document.getElementById("cfg-email").value = localStorage.getItem("jira_email");
+            if (localStorage.getItem("jira_token")) document.getElementById("cfg-token").value = localStorage.getItem("jira_token");
+            document.getElementById("cfg-jql").value = JQL_PADRAO;
+
+            try {
+                var rawCache = localStorage.getItem(CACHE_KEY);
+                if (rawCache) {
+                    var parsed = JSON.parse(rawCache);
+                    if (parsed && Array.isArray(parsed.issues) && parsed.issues.length > 0) {
+                        todasIssues = parsed.issues;
+                        document.getElementById("ultima-atualizacao").innerText =
+                            "Cache local (" + (parsed.salvoEm || "") + ") • Base: " + todasIssues.length + " itens (a atualizar...)";
+                        aplicarFiltrosERenderizar();
+                    }
+                }
+            } catch (e) {}
+
+            fetch("/api/status")
+                .then(function(r) { return r.json(); })
+                .then(function(st) {
+                    if (st && st.jiraUrl && !localStorage.getItem("jira_url")) {
+                        document.getElementById("cfg-url").value = st.jiraUrl;
+                    }
+                    if (st && st.jql) {
+                        document.getElementById("cfg-jql").value = st.jql;
+                    }
+                    var temLocalAuth = Boolean(
+                        localStorage.getItem("jira_url") &&
+                        localStorage.getItem("jira_email") &&
+                        localStorage.getItem("jira_token")
+                    );
+                    if ((st && st.serverAuthConfigured) || temLocalAuth) {
+                        buscarChamados();
+                    } else {
+                        document.getElementById("config-box").style.display = "block";
+                    }
+                })
+                .catch(function() {
+                    buscarChamados();
+                });
+        });
+    </script>
+</body>
+</html>
