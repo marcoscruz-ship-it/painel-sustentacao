@@ -29,7 +29,7 @@ def normalizar_jira_url(valor_bruto):
 
 @app.route("/")
 def index():
-    return send_from_directory(".", "painel-sustentacao.html")
+    return send_from_directory(".", "painel-gerenciamento-agrotisfarm.html")
 
 
 @app.route("/api/status")
