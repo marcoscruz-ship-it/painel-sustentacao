@@ -200,6 +200,18 @@ th{position:sticky;top:0;background:var(--surface-2);color:#aeb8c2;font-weight:5
 td:nth-child(5){color:#cfd8df;max-width:340px}
 tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:var(--surface-2)}
+.tempo-link{background:rgba(106,168,255,.12);border:1px solid rgba(106,168,255,.35);color:#9cc5ff;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:650;cursor:pointer;font-family:inherit;white-space:nowrap;transition:.15s}
+.tempo-link:hover{background:rgba(106,168,255,.24);color:#fff}
+.tempo-vazio{color:var(--muted);font-size:12px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:95;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal-card{background:var(--surface);border:1px solid #353d45;border-radius:12px;width:min(860px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.72)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.modal-head>div:first-child{min-width:0;flex:1}
+#btn-fechar-modal-sub{flex-shrink:0;white-space:nowrap;width:32px;height:32px;padding:0;justify-content:center;font-size:14px;line-height:1}
+.modal-title{margin:0;font-size:15px;font-weight:650;color:#fff}
+.modal-sub{margin-top:4px;font-size:12px;color:var(--muted)}
+.modal-body{padding:16px 20px;overflow:auto}
 .prio-critica{color:var(--critica);font-weight:700}
 .prio-alta{color:var(--orange);font-weight:600}
 .prio-baixa{color:var(--low);font-weight:600}
@@ -230,6 +242,63 @@ body.sidebar-collapsed .product-btn::after{content:none}
 body.sidebar-collapsed .product-pill{display:inline-block}
 }
 @media(max-width:760px){.cards,.config-grid{grid-template-columns:1fr}.card.hero{grid-column:auto}.page{padding:0 14px 30px}.ia-box{right:16px;bottom:16px}.ia-fab{right:16px;bottom:16px;padding:0 14px}.ia-fab-label{display:none}.status-row{padding-left:0}.status-bar.recorte:before{display:none}}
+.modal-subtarefas td,.subtarefas-modal td,[class*="subtask"] td:first-child,[class*="subtask"] td:last-child,.subtarefa-chave,.subtarefa-tempo,.tempo-sem-quebra{white-space:nowrap !important;flex-shrink:0}
+
+/* ===== v2: barra de filtros unificada ===== */
+.header{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;border-bottom:none;margin-bottom:0;padding:14px 0 10px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(14,17,19,.97);border-bottom:1px solid var(--border);margin-bottom:16px;padding-bottom:10px}
+.topbar .toolbar{margin-bottom:0}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips-row:empty{display:none}
+.fchip{display:inline-flex;align-items:center;gap:4px;background:rgba(106,168,255,.12);border:1px solid rgba(106,168,255,.35);color:#cfe2ff;border-radius:999px;padding:3px 5px 3px 10px;font-size:11.5px;max-width:100%}
+.fchip.excl{background:rgba(255,154,118,.12);border-color:rgba(255,154,118,.4);color:#ffd2c2}
+.fchip-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px}
+.fchip button{background:none;border:none;color:inherit;cursor:pointer;padding:0 5px;font-size:11px;line-height:1;opacity:.7;font-family:inherit}
+.fchip button:hover{opacity:1}
+.pop-anchor{position:relative;display:inline-block}
+.filters-pop{display:none;position:absolute;left:0;top:calc(100% + 6px);width:520px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid #353d45;border-radius:12px;box-shadow:0 22px 54px rgba(0,0,0,.65);padding:14px 16px;z-index:70;flex-direction:column;gap:14px}
+.filters-pop.open{display:flex}
+.fp-sec{display:flex;flex-direction:column;gap:6px}
+.fp-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.fp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fp-or{font-size:11.5px;color:var(--muted)}
+.filters-pop input[type=number]{width:88px;min-width:88px}
+.filters-pop select{width:auto;min-width:150px}
+.section-row{display:flex;align-items:center;gap:10px;margin:10px 0 8px}
+.section-row .section-title{margin:0}
+.section-count{font-size:11.5px;color:var(--muted)}
+.cols-pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:190px;background:var(--surface);border:1px solid #353d45;border-radius:10px;box-shadow:0 18px 42px rgba(0,0,0,.6);padding:8px}
+.cols-pop.open{display:block}
+.cols-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:2px 8px 6px}
+.table-wrap{max-height:max(360px,calc(100vh - 210px))}
+th.th-sort{cursor:pointer;user-select:none}
+th.th-sort:hover{color:#fff}
+th.th-sort.ativo{color:var(--blue)}
+.sort-seta{font-size:9px;margin-left:3px}
+.col-origem{white-space:nowrap}
+.col-origem .origem-badge{margin-left:0}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
+.seg-btn{border:none;background:transparent;color:var(--muted);padding:3px 10px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.seg-btn:hover{color:var(--text)}
+.seg-btn.active{background:rgba(106,168,255,.18);color:#dbe8ff;box-shadow:inset 0 0 0 1px rgba(106,168,255,.38)}
+.gear-wrap{position:relative;display:inline-flex}
+.gear-btn{background:transparent;border:1px solid transparent;color:var(--muted);width:27px;height:27px;border-radius:6px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.gear-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.gear-pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:230px;background:var(--surface);border:1px solid #353d45;border-radius:10px;box-shadow:0 18px 42px rgba(0,0,0,.6);padding:12px;flex-direction:column;gap:8px}
+.gear-pop.open{display:flex}
+.gear-pop label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text)}
+.gear-pop label.inline{flex-direction:row;align-items:center;gap:7px;cursor:pointer}
+.gear-pop label.inline input{width:auto;accent-color:var(--accent)}
+.c-3{grid-column:span 7}.c-4{grid-column:span 5}
+.c-4 .chart-wrap{height:235px;transition:height .2s ease}
+.cli-ind{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:-4px 0 8px;font-size:12px;color:#c2cad2}
+.cli-ind:empty{display:none}
+.cli-ind strong{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.cli-ind .cli-det{color:var(--muted);font-size:11.5px}
+.toolbar .search{flex:0 1 250px;min-width:170px}
+#btn-limpar{margin-left:auto}
+@media(max-width:1200px){.c-3,.c-4{grid-column:span 12}}
+@media(max-width:760px){.filters-pop{position:fixed;left:12px;right:12px;top:150px;width:auto}}
 </style>
 </head>
 <body>
@@ -287,6 +356,7 @@ body.sidebar-collapsed .product-pill{display:inline-block}
 </aside>
 <div class="main-col">
 <div class="page">
+<div class="topbar">
 <div class="header">
     <div class="header-left">
         <div class="header-title-row">
@@ -301,6 +371,59 @@ body.sidebar-collapsed .product-pill{display:inline-block}
     </div>
     <div class="header-actions"><button class="btn" id="btn-config">⚙ Acesso</button><button class="btn btn-green" id="btn-atualizar">↻ Atualizar</button></div>
 </div>
+
+<div class="toolbar" id="barra-filtros">
+    <select id="filtro-periodo">
+        <option value="3">Últimos 3 meses</option>
+        <option value="6" selected>Últimos 6 meses</option>
+        <option value="12">Últimos 12 meses</option>
+        <option value="all">Todo o período</option>
+    </select>
+    <label class="chip-toggle" id="chip-mes-atual" title="Remove o mês atual em andamento de todo o painel (gráficos, KPIs e tabela)"><input type="checkbox" id="opt-ocultar-mes-atual"> Ocultar mês atual</label>
+    <div class="ms" id="ms-cliente" data-placeholder="Todos os clientes" data-singular="cliente" data-plural="clientes"></div>
+    <div class="ms" id="ms-categoria" data-placeholder="Todos os assuntos" data-singular="assunto" data-plural="assuntos" style="display:none;"></div>
+    <div class="ms" id="ms-status" data-placeholder="Todos os status" data-singular="status" data-plural="status"></div>
+    <div class="pop-anchor">
+        <button type="button" class="ms-btn more-btn" id="btn-mais-filtros" aria-expanded="false" aria-controls="barra-filtros-extra" title="Responsável, mês, relator, origem, prioridade, tipo, sprint, tempo e situação">+ Filtros <span class="more-count" id="mais-filtros-qtd" style="display:none"></span><span class="ms-caret" id="seta-mais-filtros">▾</span></button>
+        <div class="filters-pop" id="barra-filtros-extra">
+            <div class="fp-sec"><div class="fp-title">Período</div><div class="fp-row">
+                <div class="ms" id="ms-mes" data-placeholder="Todos os meses" data-singular="mês" data-plural="meses"></div>
+            </div></div>
+            <div class="fp-sec"><div class="fp-title">Situação</div><div class="fp-row">
+<label class="chip-toggle" id="chip-apenas-abertos" title="Mostra apenas itens ainda não concluídos"><input type="checkbox" id="opt-apenas-abertos"> Só não concluídos</label>
+            </div></div>
+            <div class="fp-sec"><div class="fp-title">Pessoas e origem</div><div class="fp-row">
+                <div class="ms" id="ms-responsavel" data-placeholder="Todos os responsáveis" data-singular="responsável" data-plural="responsáveis"></div>
+                <div class="ms" id="ms-relator" data-placeholder="Todos os relatores" data-singular="relator" data-plural="relatores"></div>
+                <div class="ms" id="ms-origem" data-placeholder="Todas as origens" data-singular="origem" data-plural="origens"></div>
+            </div></div>
+            <div class="fp-sec"><div class="fp-title">Classificação</div><div class="fp-row">
+                <div class="ms" id="ms-prioridade" data-placeholder="Todas as prioridades" data-singular="prioridade" data-plural="prioridades"></div>
+                <div class="ms" id="ms-tipo" data-placeholder="Todos os tipos" data-singular="tipo" data-plural="tipos" style="display:none;"></div>
+                <div class="ms" id="ms-sprint" data-placeholder="Todas as sprints" data-singular="sprint" data-plural="sprints" style="display:none;"></div>
+            </div></div>
+            <div class="fp-sec"><div class="fp-title">Tempo apontado</div><div class="fp-row">
+                <select id="filtro-tempo-faixa" title="Filtrar por faixa de tempo">
+                    <option value="all" selected>Todo o tempo</option>
+                    <option value="com_tempo">Com tempo apontado</option>
+                    <option value="sem_tempo">Sem tempo (-)</option>
+                    <option value="ate_1h">Até 1h</option>
+                    <option value="1h_4h">1h a 4h</option>
+                    <option value="4h_8h">4h a 8h</option>
+                    <option value="acima_8h">Acima de 8h</option>
+                </select>
+                <span class="fp-or">ou intervalo</span>
+                <input type="number" id="filtro-tempo-min" min="0" step="0.5" placeholder="Mín. (h)" title="Tempo mínimo em horas">
+                <input type="number" id="filtro-tempo-max" min="0" step="0.5" placeholder="Máx. (h)" title="Tempo máximo em horas">
+            </div></div>
+        </div>
+    </div>
+    <div class="search"><input type="text" id="filtro-busca" placeholder="Buscar ticket, resumo ou pessoa..."></div>
+    <button type="button" class="link-btn" id="btn-limpar">Limpar</button>
+    <button type="button" class="btn" id="btn-excel">📥 Exportar Excel</button>
+</div>
+<div class="chips-row" id="chips-filtros"></div>
+</div>
 <div class="config-box" id="config-box">
     <strong style="color: var(--blue);">🔐 Conexão com o Jira da Agrotis</strong>
     <div class="config-grid">
@@ -309,57 +432,32 @@ body.sidebar-collapsed .product-pill{display:inline-block}
         <div><label>API Token (Atlassian)</label><input type="password" id="cfg-token" placeholder="Cole o token aqui"></div>
         <div><button class="btn btn-green" id="btn-salvar">Salvar e Conectar</button></div>
     </div>
+    <div class="jql-inner" style="margin-top:12px"><label id="label-jql">Consulta JQL (avançado)</label><input type="text" id="cfg-jql" value='project = AGROSEM AND type IN ("Evolução de Produto", "Solicitação de serviço", Epic) ORDER BY created DESC, cf[10021] ASC'></div>
 </div>
-<div class="toolbar">
-    <select id="filtro-periodo">
-        <option value="3">Últimos 3 meses</option>
-        <option value="6" selected>Últimos 6 meses</option>
-        <option value="12">Últimos 12 meses</option>
-        <option value="all">Todo o período</option>
-    </select>
-    <div class="ms" id="ms-mes" data-placeholder="Todos os meses" data-singular="mês" data-plural="meses"></div>
-    <div class="ms" id="ms-cliente" data-placeholder="Todos os clientes" data-singular="cliente" data-plural="clientes"></div>
-    <div class="ms" id="ms-categoria" data-placeholder="Todos os assuntos" data-singular="assunto" data-plural="assuntos" style="display:none;"></div>
-    <label class="chip-toggle" id="chip-mes-atual" title="Remove o mês atual em andamento de todo o painel (gráficos, KPIs e tabela)"><input type="checkbox" id="opt-ocultar-mes-atual"> Ocultar mês atual</label>
-    <button type="button" class="link-btn" id="btn-avancado">Avançado <span id="seta-avancado">▾</span></button>
-    <div class="toolbar-spacer"></div>
-    <button type="button" class="btn" id="btn-excel">📥 Exportar Excel</button>
-</div>
-<div class="advanced-bar"><div class="advanced-content" id="box-avancado">
-    <div class="options-row">
-        <label title="O ranking de clientes já exclui automaticamente Interno / Sem cliente e Todos Clientes"><input type="checkbox" id="opt-ocultar-nao-info"> Ocultar "Não informado" no ranking de assuntos</label>
-        <label>Cascata:
-            <select id="opt-nivel-cascata">
-                <option value="subclasse" selected>Subgrupo (Cliente específico)</option>
-                <option value="pai">Apenas grupo pai</option>
-            </select>
-        </label>
-        <label><input type="checkbox" id="opt-apenas-abertos"> Apenas não concluídos</label>
-    </div>
-    <div class="jql-inner">
-        <label id="label-jql">Consulta JQL (Roadmap - Sementes)</label>
-        <input type="text" id="cfg-jql" value='project = AGROSEM AND type IN ("Evolução de Produto", "Solicitação de serviço", Epic) ORDER BY created DESC, cf[10021] ASC'>
-    </div>
-</div></div>
 <div class="cards">
     <div class="card hero"><h3 id="kpi-hero-titulo">Itens do Roadmap</h3><div class="number" id="kpi-total">-</div><div class="sub" id="kpi-mom">MoM: -</div><div class="spark" id="spark-hero"></div></div>
-    <div class="card alert"><h3>Tempo Médio (abertos)</h3><div class="number" id="kpi-aging">-</div><div class="sub" id="kpi-abertos-qtd">0 em aberto</div><div class="spark" id="spark-aging"></div></div>
-    <div class="card"><h3 id="kpi-mes-titulo">Maior número de itens/mês</h3><div class="number" id="kpi-top-mes" style="color:var(--blue)">-</div><div class="sub">Volume no período</div><div class="spark" id="spark-topmes"></div></div>
+    <div class="card alert"><h3>Tempo Mediano (abertos)</h3><div class="number" id="kpi-aging">-</div><div class="sub" id="kpi-abertos-qtd">0 em aberto</div><div class="spark" id="spark-aging"></div></div>
+    <div class="card"><h3 id="kpi-mes-titulo">Maior número de itens/mês</h3><div class="number" id="kpi-top-mes" style="color:var(--blue)">-</div><div class="sub" id="kpi-conc-sub">-</div><div class="spark" id="spark-topmes"></div></div>
     <div class="card"><h3>Principal cliente</h3><div class="number" id="kpi-top-cliente" style="color:var(--accent)">-</div><div class="sub" id="kpi-cliente-sub">Mais recorrências</div><div class="spark" id="spark-cliente"></div></div>
     <div class="card"><h3 id="kpi-cat-titulo">Principal Tipo</h3><div class="number" id="kpi-top-categoria" style="color:var(--orange)">-</div><div class="sub">Maior concentração</div><div class="spark" id="spark-categoria"></div></div>
 </div>
 <div class="charts-grid">
     <div class="chart-box c-mes"><div class="chart-head"><h3>Evolução mês a mês</h3><div class="chart-controls"><span class="chart-hint">Clique em uma barra para filtrar</span></div></div><div class="chart-wrap"><canvas id="chartMes"></canvas><div class="chart-empty">Sem dados para os filtros atuais</div></div><div class="chart-note" id="nota-mes"></div></div>
-    <div class="chart-box c-cli"><div class="chart-head"><h3>Top clientes</h3><span class="chart-hint">Clique para filtrar</span></div><div class="chart-wrap"><canvas id="chartCliente"></canvas><div class="chart-empty">Sem clientes nos filtros atuais</div></div><div class="chart-note" id="nota-clientes"></div></div>
+    <div class="chart-box c-cli"><div class="chart-head"><h3>Top clientes</h3><div class="chart-controls"><span class="chart-hint">Clique para filtrar</span><div class="gear-wrap"><button type="button" class="gear-btn" title="Opções do ranking" aria-label="Opções do ranking">⚙</button><div class="gear-pop"><label>Agrupar cliente / assunto por<select id="opt-nivel-cascata"><option value="subclasse" selected>Subgrupo (cliente específico)</option><option value="pai">Apenas grupo pai</option></select></label></div></div></div></div><div class="cli-ind" id="ind-clientes"></div><div class="chart-wrap"><canvas id="chartCliente"></canvas><div class="chart-empty">Sem clientes nos filtros atuais</div></div><div class="chart-note" id="nota-clientes"></div></div>
     <div class="chart-box c-3"><div class="chart-head"><h3 id="titulo-grafico-3">Por Tipo de Item</h3>
         <div class="chart-controls">
-            <select class="chart-mode" id="modo-grafico-3">
+            <div class="seg" id="seg-grafico-3" role="group" aria-label="Visão do gráfico">
+                <button type="button" class="seg-btn active" data-modo="categoria" id="seg-cat">Tipos</button>
+                <button type="button" class="seg-btn" data-modo="tendencia">Tendência</button>
+            </div>
+            <select class="chart-mode" id="modo-grafico-3" style="display:none">
                 <option value="categoria" id="opcao-modo-cat" selected>Tipos</option>
-                <option value="status">Status</option>
                 <option value="tendencia">Tendência (top 4)</option>
             </select>
+            <div class="gear-wrap"><button type="button" class="gear-btn" title="Opções do gráfico" aria-label="Opções do gráfico">⚙</button><div class="gear-pop"><label class="inline"><input type="checkbox" id="opt-ocultar-nao-info"> Ocultar "Não informado" no ranking de assuntos</label></div></div>
         </div>
     </div><div class="chart-wrap"><canvas id="chartTerceiro"></canvas><div class="chart-empty">Sem dados para os filtros atuais</div></div><div class="chart-note auto" id="nota-grafico3"></div></div>
+    <div class="chart-box c-4"><div class="chart-head"><h3>Tempo por tipo / etapa</h3><span class="chart-hint" id="hint-tempo">Soma das subtarefas</span></div><div class="chart-wrap"><canvas id="chartTempo"></canvas><div class="chart-empty">Sem tempo apontado nos filtros atuais</div></div><div class="chart-note auto" id="nota-tempo"></div></div>
 </div>
 <button type="button" class="ia-fab" id="btn-ia" title="Analisar o recorte atual com IA" aria-label="Analisar com IA"><span aria-hidden="true">✨</span><span class="ia-fab-label">Analisar com IA</span></button>
 <div class="ia-box" id="box-ia" role="dialog" aria-label="Assistente de IA">
@@ -385,40 +483,56 @@ body.sidebar-collapsed .product-pill{display:inline-block}
     </div>
     <div class="ia-footer-note">Análise baseada no recorte atual • Verifique os resultados</div>
 </div>
-<div class="section-title" id="titulo-secao-tabela">Itens do Roadmap</div>
-<div class="list-toolbar" id="barra-filtros-lista">
-    <div class="ms" id="ms-responsavel" data-placeholder="Todos os responsáveis" data-singular="responsável" data-plural="responsáveis"></div>
-    <div class="ms" id="ms-prioridade" data-placeholder="Todas as prioridades" data-singular="prioridade" data-plural="prioridades"></div>
-    <div class="ms" id="ms-status" data-placeholder="Todos os status" data-singular="status" data-plural="status"></div>
-    <button type="button" class="ms-btn more-btn" id="btn-mais-filtros" aria-expanded="false" aria-controls="barra-filtros-extra" title="Relator, origem, tipo e sprint">Mais filtros <span class="more-count" id="mais-filtros-qtd" style="display:none"></span><span class="ms-caret" id="seta-mais-filtros">▾</span></button>
-    <div class="search"><input type="text" id="filtro-busca" placeholder="Buscar ticket, relator, responsável ou resumo..."></div>
-    <button class="link-btn" id="btn-limpar">Limpar</button>
-</div>
-<div class="list-toolbar list-toolbar-extra" id="barra-filtros-extra">
-    <span class="extra-title">Mais filtros</span>
-    <div class="ms" id="ms-relator" data-placeholder="Todos os relatores" data-singular="relator" data-plural="relatores"></div>
-    <div class="ms" id="ms-origem" data-placeholder="Todas as origens" data-singular="origem" data-plural="origens"></div>
-    <div class="ms" id="ms-tipo" data-placeholder="Todos os tipos" data-singular="tipo" data-plural="tipos" style="display:none;"></div>
-    <div class="ms" id="ms-sprint" data-placeholder="Todas as sprints" data-singular="sprint" data-plural="sprints" style="display:none;"></div>
+<div class="section-row">
+    <div class="section-title" id="titulo-secao-tabela">Itens do Roadmap</div>
+    <span class="section-count" id="contagem-tabela"></span>
+    <div style="flex:1"></div>
+    <div class="pop-anchor"><button type="button" class="ms-btn" id="btn-colunas" title="Escolher colunas visíveis">Colunas <span class="ms-caret">▾</span></button><div class="cols-pop" id="pop-colunas"></div></div>
 </div>
 <div class="table-wrap">
     <table>
         <thead id="tabela-cabecalho"></thead>
-        <tbody id="tabela-chamados"><tr><td colspan="11" style="text-align:center;">Carregando dados...</td></tr></tbody>
+        <tbody id="tabela-chamados"><tr><td colspan="12" style="text-align:center;">Carregando dados...</td></tr></tbody>
     </table>
 </div>
 </div>
 </div>
 </div>
+
+<!-- Modal de detalhamento do tempo das subtarefas -->
+<div class="modal-backdrop" id="modal-subtarefas">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-sub-titulo">
+        <div class="modal-head">
+            <div>
+                <h2 class="modal-title" id="modal-sub-titulo">Detalhamento das subtarefas</h2>
+                <div class="modal-sub" id="modal-sub-resumo"></div>
+            </div>
+            <button type="button" class="btn" id="btn-fechar-modal-sub" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+        <div class="modal-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subtarefa</th>
+                        <th>Resumo</th>
+                        <th>Tipo / Etapa</th>
+                        <th>Responsável</th>
+                        <th>Tempo</th>
+                    </tr>
+                </thead>
+                <tbody id="corpo-modal-subtarefas"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
 <script>
 var CAMPO_CLIENTE = "customfield_11737";
 var CAMPO_ASSUNTO = "customfield_12917";
 var CAMPO_SPRINT = "";
 var CAMPO_MOVIDESK = "customfield_11501";
 var PALETA_LINHAS = ["#6aa8ff", "#4bce97", "#ff8f73", "#f5cd47"];
-// Valores que não são clientes reais: ficam fora do ranking e do KPI "Principal cliente".
 var CLIENTES_NAO_REAIS = ["Interno / Sem cliente", "Todos Clientes", "Não informado"];
-// Abaixo dessa base, o comparativo mostra só a diferença absoluta (percentual engana com números pequenos).
 var MIN_BASE_PERCENTUAL = 10;
 var MULTISEL_KEYS = ["mes", "cliente", "categoria", "relator", "responsavel", "prioridade", "status", "origem", "tipo", "sprint"];
 var MS_ID_MAP = {
@@ -450,26 +564,26 @@ var PRODUTOS_CONFIG = {
         jqlSustentacao: "project = AGROARM AND type IN (Bug, Sustentação, Incidente) ORDER BY created DESC, cf[10021] ASC"
     },
     produtor_rural: {
-                    id: "produtor_rural",
-                    nome: "Produtor Rural",
-                    projetoKey: "AGROPRR",
-                   jqlRoadmap: 'project = AGROPRR AND type IN ("Evolução de Produto", "Solicitação de serviço", Epic) ORDER BY created DESC, cf[10021] ASC',
-                   jqlSustentacao: "project = AGROPRR AND type IN (Bug, Sustentação, Incidente) ORDER BY created DESC, cf[10021] ASC"
-          },
+        id: "produtor_rural",
+        nome: "Produtor Rural",
+        projetoKey: "AGROPRR",
+        jqlRoadmap: 'project = AGROPRR AND type IN ("Evolução de Produto", "Solicitação de serviço", Epic) ORDER BY created DESC, cf[10021] ASC',
+        jqlSustentacao: "project = AGROPRR AND type IN (Bug, Sustentação, Incidente) ORDER BY created DESC, cf[10021] ASC"
+    },
     uba: {
-                   id: "uba",
-                   nome: "UBA (Algodão)",
-                   projetoKey: "AGROUBA",
-                   jqlRoadmap: 'project = AGROUBA AND type IN ("Evolução de Produto", "Solicitação de serviço", Epic) ORDER BY created DESC, cf[10021] ASC',
-                   jqlSustentacao: "project = AGROUBA AND type IN (Bug, Sustentação, Incidente) ORDER BY created DESC, cf[10021] ASC"
-          },
+        id: "uba",
+        nome: "UBA (Algodão)",
+        projetoKey: "AGROUBA",
+        jqlRoadmap: 'project = AGROUBA AND type IN ("Evolução de Produto", "Solicitação de serviço", Epic) ORDER BY created DESC, cf[10021] ASC',
+        jqlSustentacao: "project = AGROUBA AND type IN (Bug, Sustentação, Incidente) ORDER BY created DESC, cf[10021] ASC"
+    },
     receituario: {
-                   id: "receituario",
-                   nome: "Receituário",
-                   projetoKey: "AGROREC",
-                   jqlRoadmap: 'project = AGROREC AND type IN ("Evolução de Produto", "Solicitação de serviço", Epic) ORDER BY created DESC, cf[10021] ASC',
-                   jqlSustentacao: "project = AGROREC AND type IN (Bug, Sustentação, Incidente) ORDER BY created DESC, cf[10021] ASC"
-          }
+        id: "receituario",
+        nome: "Receituário",
+        projetoKey: "AGROREC",
+        jqlRoadmap: 'project = AGROREC AND type IN ("Evolução de Produto", "Solicitação de serviço", Epic) ORDER BY created DESC, cf[10021] ASC',
+        jqlSustentacao: "project = AGROREC AND type IN (Bug, Sustentação, Incidente) ORDER BY created DESC, cf[10021] ASC"
+    }
 };
 
 var MODO_CONFIG = {
@@ -477,10 +591,10 @@ var MODO_CONFIG = {
         id: "roadmap",
         modoLabel: "Roadmap",
         kpiHeroTitulo: "Itens do Roadmap",
-        kpiMesTitulo: "Maior número de itens/mês",
-        kpiCatTitulo: "Principal Tipo",
-        modoCatLabel: "Tipos",
-        grafico3TituloCat: "Por Tipo de Item",
+        kpiMesTitulo: "Concluídos no recorte",
+        kpiCatTitulo: "Principal Funcionalidade",
+        modoCatLabel: "Assuntos",
+        grafico3TituloCat: "Top Assuntos",
         secaoTabela: "Itens do Roadmap",
         iaTitulo: "Roadmap IA",
         iaPlaceholder: "Descreva o que você quer saber sobre o roadmap atual...",
@@ -498,7 +612,7 @@ var MODO_CONFIG = {
         rotuloPlural: "itens filtrados",
         vazioTabela: "Nenhum item encontrado.",
         semResponsavel: "Não atribuído",
-        mostrarCategoriaTopo: false,
+        mostrarCategoriaTopo: true,
         mostrarTipoLista: true,
         mostrarSprint: true,
         mostrarDataLimite: true,
@@ -508,7 +622,7 @@ var MODO_CONFIG = {
         id: "sustentacao",
         modoLabel: "Sustentação",
         kpiHeroTitulo: "Atividades filtradas",
-        kpiMesTitulo: "Maior número de atividades/mês",
+        kpiMesTitulo: "Concluídos no recorte",
         kpiCatTitulo: "Principal Funcionalidade",
         modoCatLabel: "Assuntos",
         grafico3TituloCat: "Top Assuntos",
@@ -550,7 +664,7 @@ function montarCfgCombinada(prodId, viewId) {
         tituloDocumento: modo.modoLabel + " " + prod.nome + " (" + prod.projetoKey + ") - Agrotis",
         jqlPadrao: jqlPadrao,
         jqlStorageKey: "jira_jql" + sufixo,
-        cacheKey: "jira_cache_v2" + sufixo,
+        cacheKey: "jira_cache_v3" + sufixo,
         exportPrefix: modo.id + "-" + prod.projetoKey.toLowerCase() + "-",
         sheetName: modo.modoLabel + " " + prod.projetoKey,
         iaContexto: modo.modoLabel + " - " + prod.nome + " (" + prod.projetoKey + ")"
@@ -569,13 +683,30 @@ function criarMultiselectPadrao() {
     return obj;
 }
 
+function jqlEstrangeira(jql, viewId) {
+    var n = String(jql || "").toLowerCase().replace(/\s+/g, " ");
+    var marcas = { roadmap: "evolução de produto", sustentacao: "incidente" };
+    var outra = viewId === "sustentacao" ? "roadmap" : "sustentacao";
+    return n.indexOf(marcas[outra]) !== -1 && n.indexOf(marcas[viewId === "sustentacao" ? "sustentacao" : "roadmap"]) === -1;
+}
+function lerJqlSalvo(cfg) {
+    var salvo = null;
+    try { salvo = localStorage.getItem(cfg.jqlStorageKey); } catch (e) {}
+    if (salvo && jqlEstrangeira(salvo, cfg.id)) {
+        try { localStorage.removeItem(cfg.jqlStorageKey); } catch (e) {}
+        return null;
+    }
+    return salvo;
+}
 function criarEstadoContexto(cfg) {
     return {
         issues: [],
         filtrados: [],
+        subtaskTimes: {},
         salvoEm: "",
         statusTexto: "Aguardando configuração...",
-        jql: localStorage.getItem(cfg.jqlStorageKey) || cfg.jqlPadrao,
+        ordem: { col: null, dir: "asc" },
+        jql: lerJqlSalvo(cfg) || cfg.jqlPadrao,
         filtros: {
             periodo: "6",
             busca: "",
@@ -606,6 +737,7 @@ var multiselectAbertoKey = null;
 var chartMes = null;
 var chartCliente = null;
 var chartTerceiro = null;
+var chartTempo = null;
 
 function getCfgAtiva() {
     return montarCfgCombinada(produtoAtivoId, baseAtivaId);
@@ -622,6 +754,333 @@ function getMsEstado(key) {
     if (!st.filtros.ms) st.filtros.ms = criarMultiselectPadrao();
     if (!st.filtros.ms[key]) st.filtros.ms[key] = { values: [], mode: "include" };
     return st.filtros.ms[key];
+}
+
+function correspondeFiltroTempo(totalSegundos) {
+    var seg = Math.max(0, Number(totalSegundos) || 0);
+    var faixa = (document.getElementById("filtro-tempo-faixa") || {}).value || "all";
+    var minRaw = (document.getElementById("filtro-tempo-min") || {}).value;
+    var maxRaw = (document.getElementById("filtro-tempo-max") || {}).value;
+
+    if (faixa === "com_tempo" && seg <= 0) return false;
+    if (faixa === "sem_tempo" && seg > 0) return false;
+    if (faixa === "ate_1h" && (seg <= 0 || seg > 3600)) return false;
+    if (faixa === "1h_4h" && (seg <= 3600 || seg > 14400)) return false;
+    if (faixa === "4h_8h" && (seg <= 14400 || seg > 28800)) return false;
+    if (faixa === "acima_8h" && seg <= 28800) return false;
+
+    if (minRaw !== "" && minRaw !== undefined && !isNaN(parseFloat(minRaw))) {
+        var minSeg = Math.max(0, parseFloat(minRaw)) * 3600;
+        if (seg < minSeg) return false;
+    }
+    if (maxRaw !== "" && maxRaw !== undefined && !isNaN(parseFloat(maxRaw))) {
+        var maxSeg = Math.max(0, parseFloat(maxRaw)) * 3600;
+        if (seg > maxSeg) return false;
+    }
+    return true;
+}
+
+function rankPrioridade(nome) {
+    var p = String(nome || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    if (p.indexOf("crit") !== -1 || p.indexOf("highest") !== -1 || p.indexOf("bloque") !== -1) return 0;
+    if (p.indexOf("high") !== -1 || p.indexOf("alta") !== -1 || p.indexOf("urg") !== -1) return 1;
+    if (p.indexOf("med") !== -1 || p.indexOf("normal") !== -1) return 2;
+    if (p.indexOf("lowest") !== -1) return 4;
+    if (p.indexOf("low") !== -1 || p.indexOf("baixa") !== -1) return 3;
+    return 5;
+}
+function valorOrdenacao(col, it, stRef) {
+    var f = it.fields || {};
+    switch (col) {
+        case "key":
+            var n = parseInt(String(it.key || "").split("-").pop(), 10);
+            return isNaN(n) ? 0 : n;
+        case "criada": return f.created ? new Date(f.created).getTime() : 0;
+        case "cliente": return extrairCliente(f).toLowerCase();
+        case "categoria": return (baseAtivaId === "roadmap" ? extrairTipoIssue(f) : extrairCategoria(f, baseAtivaId)).toLowerCase();
+        case "assunto": return extrairCategoria(f, baseAtivaId).toLowerCase();
+        case "origem": return obterInfoOrigem(f).ehSuporte ? 0 : 1;
+        case "relator": return extrairRelator(f).toLowerCase();
+        case "responsavel": return extrairResponsavel(f, baseAtivaId).toLowerCase();
+        case "prioridade": return rankPrioridade(extrairPrioridade(f));
+        case "sprint": return extrairSprint(f).toLowerCase();
+        case "datalimite": return f.duedate ? new Date(f.duedate).getTime() : 0;
+        case "tempo": return obterInfoSubtarefas(it.key, stRef).totalSeconds || 0;
+        case "status": return (f.status ? f.status.name : "").toLowerCase();
+    }
+    return 0;
+}
+function ordenarLista(lista, stRef) {
+    var o = stRef.ordem || {};
+    if (!o.col) return lista;
+    var dir = o.dir === "desc" ? -1 : 1;
+    return lista.slice().sort(function(a, b) {
+        var va = valorOrdenacao(o.col, a, stRef), vb = valorOrdenacao(o.col, b, stRef);
+        if (va === vb) return 0;
+        if (typeof va === "string") return va.localeCompare(vb, "pt-BR") * dir;
+        return (va < vb ? -1 : 1) * dir;
+    });
+}
+function ehEntregue(statusNome) {
+    var s = String(statusNome || "").toLowerCase();
+    return ehConcluido(statusNome) && s.indexOf("cancel") === -1;
+}
+
+var COLUNAS_OPCIONAIS_PADRAO = { relator: true, sprint: true, datalimite: false };
+var colunasPrefs = (function() {
+    var base = Object.assign({}, COLUNAS_OPCIONAIS_PADRAO);
+    try {
+        var raw = JSON.parse(localStorage.getItem("agrotis_cols") || "null");
+        if (raw && typeof raw === "object") {
+            Object.keys(base).forEach(function(k) { if (typeof raw[k] === "boolean") base[k] = raw[k]; });
+        }
+    } catch (e) {}
+    return base;
+})();
+function definirColunas(cfg) {
+    var todas = [
+        { id: "key", label: "Ticket", sort: "key" },
+        { id: "criada", label: "Criada em", sort: "criada" },
+        { id: "cliente", label: "Cliente", sort: "cliente" },
+        { id: "categoria", label: cfg.mostrarSprint ? "Tipo" : "Assunto", sort: "categoria" },
+        { id: "assunto", label: "Assunto", sort: "assunto" },
+        { id: "resumo", label: "Resumo" },
+        { id: "origem", label: "Origem", sort: "origem" },
+        { id: "relator", label: "Relator", sort: "relator", opcional: true },
+        { id: "responsavel", label: "Responsável", sort: "responsavel" },
+        { id: "prioridade", label: "Prioridade", sort: "prioridade" },
+        { id: "sprint", label: "Sprint", sort: "sprint", opcional: true },
+        { id: "datalimite", label: "Data limite", sort: "datalimite", opcional: true },
+        { id: "tempo", label: "Tempo", sort: "tempo" },
+        { id: "status", label: "Status", sort: "status" }
+    ];
+    return todas.filter(function(c) {
+        if (c.id === "sprint" && !cfg.mostrarSprint) return false;
+        if (c.id === "assunto" && !cfg.mostrarSprint) return false;
+        if (c.id === "datalimite" && !cfg.mostrarDataLimite) return false;
+        return true;
+    });
+}
+function obterColunasVisiveis(cfg) {
+    return definirColunas(cfg).filter(function(c) { return !c.opcional || colunasPrefs[c.id]; });
+}
+function renderCabecalhoTabela(prodId, viewId) {
+    var cfg = montarCfgCombinada(prodId || produtoAtivoId, viewId || baseAtivaId);
+    var st = getEstadoAtivo(prodId, viewId);
+    var o = st.ordem || {};
+    document.getElementById("tabela-cabecalho").innerHTML = "<tr>" + obterColunasVisiveis(cfg).map(function(c) {
+        if (!c.sort) return "<th>" + escaparHtml(c.label) + "</th>";
+        var ativo = o.col === c.sort;
+        var seta = ativo ? (o.dir === "desc" ? " ▼" : " ▲") : "";
+        return '<th class="th-sort' + (ativo ? " ativo" : "") + '" data-sort="' + c.sort + '" title="Clique para ordenar">' + escaparHtml(c.label) + '<span class="sort-seta">' + seta + "</span></th>";
+    }).join("") + "</tr>";
+}
+function renderPopColunas(cfg) {
+    var pop = document.getElementById("pop-colunas");
+    if (!pop) return;
+    pop.innerHTML = '<div class="cols-title">Colunas opcionais</div>';
+    definirColunas(cfg).filter(function(c) { return c.opcional; }).forEach(function(c) {
+        var lab = document.createElement("label");
+        lab.className = "ms-item";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "ms-checkbox";
+        cb.checked = !!colunasPrefs[c.id];
+        cb.addEventListener("change", function() {
+            colunasPrefs[c.id] = this.checked;
+            try { localStorage.setItem("agrotis_cols", JSON.stringify(colunasPrefs)); } catch (e) {}
+            aplicarFiltrosERenderizar();
+        });
+        var sp = document.createElement("span");
+        sp.className = "ms-item-text";
+        sp.textContent = c.label;
+        lab.appendChild(cb);
+        lab.appendChild(sp);
+        pop.appendChild(lab);
+    });
+}
+
+var ROTULOS_FILTROS = { mes: "Mês", cliente: "Cliente", categoria: "Assunto", relator: "Relator", responsavel: "Responsável", prioridade: "Prioridade", status: "Status", origem: "Origem", tipo: "Tipo", sprint: "Sprint" };
+var chipsAtuais = [];
+function renderChipsFiltros() {
+    var el = document.getElementById("chips-filtros");
+    if (!el) return;
+    var chips = [];
+    function add(rotulo, tipo, chave, excluir) { chips.push({ rotulo: rotulo, tipo: tipo, chave: chave, excluir: !!excluir }); }
+    var per = document.getElementById("filtro-periodo");
+    if (per.value !== "6") add("Período: " + per.options[per.selectedIndex].text, "periodo", "periodo");
+    if (document.getElementById("opt-ocultar-mes-atual").checked) add("Sem o mês atual", "toggle", "opt-ocultar-mes-atual");
+    if (document.getElementById("opt-apenas-abertos").checked) add("Apenas não concluídos", "toggle", "opt-apenas-abertos");
+    MULTISEL_KEYS.forEach(function(k) {
+        var elMs = document.getElementById(MS_ID_MAP[k]);
+        if (!elMs || elMs.style.display === "none") return;
+        var ms = getMsEstado(k);
+        if (!ms.values.length) return;
+        var nomes = ms.values.map(function(v) {
+            var o = (opcoesMultiselectAtuais[k] || []).find(function(x) { return x.value === v; });
+            return o ? o.label : v;
+        });
+        var txt = nomes.length > 2 ? (nomes.slice(0, 2).join(", ") + " +" + (nomes.length - 2)) : nomes.join(", ");
+        add((ms.mode === "exclude" ? "Exceto " : "") + ROTULOS_FILTROS[k] + ": " + txt, "ms", k, ms.mode === "exclude");
+    });
+    var busca = document.getElementById("filtro-busca").value.trim();
+    if (busca) add('Busca: "' + busca + '"', "busca", "");
+    var faixa = document.getElementById("filtro-tempo-faixa");
+    if (faixa.value !== "all") add("Tempo: " + faixa.options[faixa.selectedIndex].text, "tempo", "faixa");
+    var tmin = document.getElementById("filtro-tempo-min").value.trim();
+    if (tmin !== "") add("Tempo ≥ " + tmin + " h", "tempo", "min");
+    var tmax = document.getElementById("filtro-tempo-max").value.trim();
+    if (tmax !== "") add("Tempo ≤ " + tmax + " h", "tempo", "max");
+    chipsAtuais = chips;
+    el.innerHTML = chips.map(function(c, i) {
+        return '<span class="fchip' + (c.excluir ? " excl" : "") + '"><span class="fchip-label" title="' + escaparAttr(c.rotulo) + '">' + escaparHtml(c.rotulo) + '</span><button type="button" data-i="' + i + '" aria-label="Remover filtro" title="Remover filtro">✕</button></span>';
+    }).join("");
+}
+function removerChip(c) {
+    if (!c) return;
+    if (c.tipo === "periodo") document.getElementById("filtro-periodo").value = "6";
+    else if (c.tipo === "toggle") document.getElementById(c.chave).checked = false;
+    else if (c.tipo === "ms") {
+        var ms = getMsEstado(c.chave);
+        ms.values = [];
+        ms.mode = "include";
+        atualizarUiMultiselect(c.chave);
+    }
+    else if (c.tipo === "busca") document.getElementById("filtro-busca").value = "";
+    else if (c.tipo === "tempo") {
+        var id = c.chave === "faixa" ? "filtro-tempo-faixa" : (c.chave === "min" ? "filtro-tempo-min" : "filtro-tempo-max");
+        document.getElementById(id).value = c.chave === "faixa" ? "all" : "";
+    }
+    aplicarFiltrosERenderizar();
+}
+function sincronizarSegmentadoGrafico3(modo, cfg) {
+    var seg = document.getElementById("seg-grafico-3");
+    if (!seg) return;
+    seg.querySelectorAll(".seg-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-modo") === modo); });
+    var cat = document.getElementById("seg-cat");
+    if (cat) cat.textContent = cfg.modoCatLabel;
+}
+function fecharPopsSecundarios(alvo) {
+    var dentro = function(sel) { return !!(alvo && alvo.closest && alvo.closest(sel)); };
+    if (!dentro("#barra-filtros-extra") && !dentro("#btn-mais-filtros")) {
+        var pop = document.getElementById("barra-filtros-extra");
+        if (pop && pop.classList.contains("open")) alternarMaisFiltros(false);
+    }
+    var cols = document.getElementById("pop-colunas");
+    if (cols) cols.classList.remove("open");
+    document.querySelectorAll(".gear-pop.open").forEach(function(p) { p.classList.remove("open"); });
+}
+
+function formatarSegundosCurto(seg) {
+    var totalMin = Math.max(0, Math.round((Number(seg) || 0) / 60));
+    if (totalMin === 0) return "0m";
+    var h = Math.floor(totalMin / 60);
+    var m = totalMin % 60;
+    if (h > 0 && m > 0) return h + "h " + m + "m";
+    if (h > 0) return h + "h";
+    return m + "m";
+}
+
+function classificarEtapaSubtarefa(sub) {
+    var tipoLimpo = String((sub && sub.type) || "").trim();
+    var resumo = String((sub && sub.summary) || "").toUpperCase();
+    var tipoNorm = tipoLimpo.toLowerCase();
+
+    if (!tipoLimpo || tipoNorm === "subtarefa" || tipoNorm === "sub-tarefa" || tipoNorm === "subtask") {
+        if (/\[?\b(BACK|BACKEND|BACK-END|API|BANCO|DB)\b\]?/.test(resumo)) return "Back-end";
+        if (/\[?\b(FRONT|FRONTEND|FRONT-END|UI|TELA)\b\]?/.test(resumo)) return "Front-end";
+        if (/\[?\b(TESTE|TESTES|QA|HOMOLOG)\b\]?/.test(resumo)) return "Teste";
+        return tipoLimpo || "Subtarefa";
+    }
+    return tipoLimpo;
+}
+
+function calcularRankingTempoPorTipo(listaFiltrados, stRef) {
+    var mapaSegundos = {};
+    (listaFiltrados || []).forEach(function(it) {
+        var info = obterInfoSubtarefas(it.key, stRef);
+        (info.subtasks || []).forEach(function(sub) {
+            var seg = Math.max(0, Number(sub.seconds) || 0);
+            if (seg <= 0) return;
+            var etapa = classificarEtapaSubtarefa(sub);
+            mapaSegundos[etapa] = (mapaSegundos[etapa] || 0) + seg;
+        });
+    });
+
+    return Object.keys(mapaSegundos)
+        .map(function(etapa) {
+            return {
+                etapa: etapa,
+                segundos: mapaSegundos[etapa],
+                horas: Number((mapaSegundos[etapa] / 3600).toFixed(2)),
+                rotuloTempo: formatarSegundosCurto(mapaSegundos[etapa])
+            };
+        })
+        .sort(function(a, b) { return b.segundos - a.segundos; });
+}
+
+function agruparCaudaTempo(ranking, limitePct) {
+    var total = ranking.reduce(function(a, r) { return a + r.segundos; }, 0);
+    if (total <= 0) return { lista: [], total: 0 };
+    var principais = [], cauda = [];
+    ranking.forEach(function(r) { (r.segundos / total < limitePct ? cauda : principais).push(r); });
+    if (cauda.length < 2) return { lista: ranking.slice(), total: total };
+    var somaCauda = cauda.reduce(function(a, r) { return a + r.segundos; }, 0);
+    var outros = {
+        etapa: "Outros",
+        segundos: somaCauda,
+        horas: Number((somaCauda / 3600).toFixed(2)),
+        rotuloTempo: formatarSegundosCurto(somaCauda),
+        detalhe: cauda.map(function(r) { return r.etapa + " (" + r.rotuloTempo + ")"; }).join(" · ")
+    };
+    return { lista: principais.concat([outros]), total: total };
+}
+function obterInfoSubtarefas(chaveIssue, stRef) {
+    var st = stRef || getEstadoAtivo();
+    var mapa = st.subtaskTimes || {};
+    var info = mapa[chaveIssue];
+    if (info && info.totalFormatted) {
+        return {
+            totalSeconds: info.totalSeconds || 0,
+            totalFormatted: info.totalFormatted,
+            subtasks: Array.isArray(info.subtasks) ? info.subtasks : []
+        };
+    }
+    return { totalSeconds: 0, totalFormatted: "-", subtasks: [] };
+}
+
+function abrirModalSubtarefas(chaveIssue) {
+    var st = getEstadoAtivo();
+    var issue = (st.issues || []).find(function(it) { return it.key === chaveIssue; });
+    var resumoPai = (issue && issue.fields && issue.fields.summary) ? issue.fields.summary : "";
+    var info = obterInfoSubtarefas(chaveIssue, st);
+
+    document.getElementById("modal-sub-titulo").textContent = chaveIssue + (resumoPai ? (" — " + resumoPai) : "");
+    document.getElementById("modal-sub-resumo").textContent =
+        "Tempo total somado das subtarefas: " + info.totalFormatted + " • " + info.subtasks.length + " subtarefa(s)";
+
+    var corpo = document.getElementById("corpo-modal-subtarefas");
+    if (!info.subtasks.length) {
+        corpo.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);">Nenhuma subtarefa ou worklog encontrado para esta atividade.</td></tr>';
+    } else {
+        corpo.innerHTML = info.subtasks.map(function(sub) {
+                return (
+                    "<tr>" +
+                        "<td style=\"white-space: nowrap;\"><strong>" + escaparHtml(sub.key || "-") + "</strong></td>" +
+                        "<td>" + escaparHtml(sub.summary || "-") + "</td>" +
+                        "<td>" + escaparHtml(sub.type || "Subtarefa") + "</td>" +
+                        "<td>" + escaparHtml(sub.assignee || "Sem responsável") + "</td>" +
+                        "<td style=\"white-space: nowrap;\"><strong>" + escaparHtml(sub.formatted || "-") + "</strong></td>" +
+                    "</tr>"
+                );
+            }).join("");
+    }
+
+    document.getElementById("modal-subtarefas").classList.add("open");
+}
+
+function fecharModalSubtarefas() {
+    document.getElementById("modal-subtarefas").classList.remove("open");
 }
 
 function fecharMenuMobile() {
@@ -937,14 +1396,8 @@ function restaurarControlesDoContexto(prodId, viewId) {
         });
         sugContainer.appendChild(btn);
     });
-    var thead = document.getElementById("tabela-cabecalho");
-    if (cfg.mostrarSprint && cfg.mostrarDataLimite) {
-        thead.innerHTML = "<tr><th>Ticket</th><th>Criada em</th><th>Cliente</th><th>Tipo</th><th>Resumo</th><th>Relator</th><th>Responsável</th><th>Prioridade</th><th>Sprint</th><th>Data limite</th><th>Status</th></tr>";
-    } else if (cfg.mostrarDataLimite) {
-        thead.innerHTML = "<tr><th>Ticket</th><th>Criada em</th><th>Cliente</th><th>Tipo</th><th>Resumo</th><th>Relator</th><th>Responsável</th><th>Prioridade</th><th>Data limite</th><th>Status</th></tr>";
-    } else {
-        thead.innerHTML = "<tr><th>Ticket</th><th>Criada em</th><th>Cliente</th><th>Assunto</th><th>Resumo</th><th>Relator</th><th>Responsável</th><th>Prioridade</th><th>Status</th></tr>";
-    }
+    renderCabecalhoTabela(prodId, viewId);
+    renderPopColunas(cfg);
     document.getElementById("filtro-periodo").value = st.filtros.periodo;
     document.getElementById("opt-ocultar-mes-atual").checked = st.filtros.ocultarMesAtual;
     document.getElementById("opt-ocultar-nao-info").checked = st.filtros.ocultarNaoInfo;
@@ -990,12 +1443,6 @@ function escaparHtml(valor) {
 function escaparAttr(valor) {
     return String(valor || "").replace(/"/g, "&quot;");
 }
-document.getElementById("btn-avancado").addEventListener("click", function() {
-    var box = document.getElementById("box-avancado");
-    var seta = document.getElementById("seta-avancado");
-    var aberto = box.classList.toggle("open");
-    seta.textContent = aberto ? "▴" : "▾";
-});
 function toggleConfig() {
     var box = document.getElementById("config-box");
     box.style.display = box.style.display === "block" ? "none" : "block";
@@ -1007,6 +1454,7 @@ function salvarConfig() {
     var cfg = getCfgAtiva();
     var st = getEstadoAtivo();
     var jql = document.getElementById("cfg-jql").value.trim() || cfg.jqlPadrao;
+    if (jqlEstrangeira(jql, cfg.id)) { jql = cfg.jqlPadrao; document.getElementById("cfg-jql").value = jql; }
     if (!url || !email || !token) { alert("Preencha URL, E-mail e API Token."); return; }
     localStorage.setItem("jira_url", url);
     localStorage.setItem("jira_email", email);
@@ -1078,11 +1526,7 @@ function extrairTipoIssue(fields) {
     return (fields && fields.issuetype && fields.issuetype.name) ? fields.issuetype.name : "Sem tipo";
 }
 function extrairCategoria(fields, viewId) {
-    var v = viewId || baseAtivaId;
-    if (v === "sustentacao") {
-        return lerCampoCascata(fields ? fields[CAMPO_ASSUNTO] : null, "Não informado", { rotuloSemSubclasse: "Não informado" });
-    }
-    return extrairTipoIssue(fields);
+    return lerCampoCascata(fields ? fields[CAMPO_ASSUNTO] : null, "Não informado", { rotuloSemSubclasse: "Não informado" });
 }
 function extrairNomeSprintDeValor(val) {
     if (!val) return [];
@@ -1146,11 +1590,9 @@ function extrairSprint(fields) {
 function ehIdMovideskValido(idStr) {
     var limpo = String(idStr || "").trim();
     if (!limpo || !/\d/.test(limpo)) return false;
-    // Se for um número inteiro isolado igual a 0 (ex.: "0", "00"), trata como Interno
     if (/^0+$/.test(limpo)) return false;
     return true;
 }
-
 function extrairIdsMovideskLista(val) {
     if (val === null || val === undefined) return [];
     if (typeof val === "number") {
@@ -1161,7 +1603,6 @@ function extrairIdsMovideskLista(val) {
     if (typeof val === "string") {
         var limpo = val.trim();
         if (!limpo || !/\d/.test(limpo)) return [];
-        // Se o campo inteiro for apenas um único número (ex.: "0" ou "12345"), valida direto
         if (/^\d+$/.test(limpo)) {
             return ehIdMovideskValido(limpo) ? [limpo] : [];
         }
@@ -1274,6 +1715,24 @@ function ehConcluido(statusNome) {
     var s = (statusNome || "").toLowerCase();
     return s.indexOf("conclu") !== -1 || s.indexOf("resolv") !== -1 || s.indexOf("fechad") !== -1 || s.indexOf("cancel") !== -1 || s.indexOf("done") !== -1;
 }
+function percentilOrdenado(v, p) {
+    if (v.length === 1) return v[0];
+    var pos = (v.length - 1) * p, base = Math.floor(pos), resto = pos - base;
+    return base + 1 < v.length ? v[base] + resto * (v[base + 1] - v[base]) : v[base];
+}
+function calcularMedianaSemAtipicos(idades) {
+    var v = idades.slice().sort(function(a, b) { return a - b; });
+    if (v.length === 0) return { mediana: 0, excluidos: 0, maximo: 0, limite: 0 };
+    var usados = v, limite = Infinity;
+    if (v.length >= 5) {
+        var q1 = percentilOrdenado(v, 0.25), q3 = percentilOrdenado(v, 0.75);
+        limite = q3 + Math.max(1.5 * (q3 - q1), 14);
+        usados = v.filter(function(x) { return x <= limite; });
+    }
+    var meio = Math.floor(usados.length / 2);
+    var mediana = usados.length % 2 ? usados[meio] : (usados[meio - 1] + usados[meio]) / 2;
+    return { mediana: Math.round(mediana), excluidos: v.length - usados.length, maximo: v[v.length - 1], limite: limite };
+}
 function calcularIdadeDias(dataIso) {
     if (!dataIso) return 0;
     return Math.max(0, Math.floor((Date.now() - new Date(dataIso).getTime()) / (1000 * 60 * 60 * 24)));
@@ -1326,13 +1785,17 @@ function resumoClientesNaoReais(mapa) {
     });
     return { total: total, texto: partes.join(" · ") };
 }
-var CHAVES_FILTROS_EXTRA = ["relator", "origem", "tipo", "sprint"];
+var CHAVES_FILTROS_EXTRA = ["mes", "responsavel", "prioridade", "relator", "origem", "tipo", "sprint"];
 function atualizarMaisFiltros() {
     var n = 0;
     CHAVES_FILTROS_EXTRA.forEach(function(k) {
         var el = document.getElementById(MS_ID_MAP[k]);
         if (el && el.style.display !== "none" && getMsEstado(k).values.length > 0) n++;
     });
+    if (document.getElementById("opt-apenas-abertos").checked) n++;
+    if ((document.getElementById("filtro-tempo-faixa") || {}).value !== "all") n++;
+    if (((document.getElementById("filtro-tempo-min") || {}).value || "").trim() !== "") n++;
+    if (((document.getElementById("filtro-tempo-max") || {}).value || "").trim() !== "") n++;
     var btn = document.getElementById("btn-mais-filtros");
     var cont = document.getElementById("mais-filtros-qtd");
     if (!btn || !cont) return;
@@ -1350,7 +1813,7 @@ function alternarMaisFiltros(forcar) {
     fecharMultiselects();
 }
 function alternarFiltroMultiselect(key, valor) {
-    if (CHAVES_FILTROS_EXTRA.indexOf(key) !== -1) alternarMaisFiltros(true);
+    
     definirValorUnicoMultiselect(key, valor);
     aplicarFiltrosERenderizar();
 }
@@ -1364,8 +1827,7 @@ function marcarGraficoVazio(canvasId, vazio) {
     if (cv && cv.parentElement) cv.parentElement.classList.toggle("is-empty", !!vazio);
 }
 function definirAlturaGrafico3(px) {
-    var w = document.querySelector(".c-3 .chart-wrap");
-    if (w) w.style.height = px + "px";
+    document.querySelectorAll(".c-3 .chart-wrap, .c-4 .chart-wrap").forEach(function(w) { w.style.height = px + "px"; });
 }
 function alturaParaBarras(qtd) {
     return Math.min(340, Math.max(150, qtd * 38 + 56));
@@ -1377,6 +1839,7 @@ var pluginRotulosValor = {
         var ds = chart.data.datasets[0];
         if (!meta || !ds) return;
         var horizontal = chart.options.indexAxis === "y";
+        var rot = function(i, v) { return (ds.rotulos && ds.rotulos[i] !== undefined) ? ds.rotulos[i] : String(v); };
         var ctx = chart.ctx;
         ctx.save();
         ctx.fillStyle = "#e8edf1";
@@ -1387,11 +1850,11 @@ var pluginRotulosValor = {
             if (horizontal) {
                 ctx.textAlign = "left";
                 ctx.textBaseline = "middle";
-                ctx.fillText(String(v), barra.x + 6, barra.y);
+                ctx.fillText(rot(i, v), barra.x + 6, barra.y);
             } else {
                 ctx.textAlign = "center";
                 ctx.textBaseline = "bottom";
-                ctx.fillText(String(v), barra.x, barra.y - 4);
+                ctx.fillText(rot(i, v), barra.x, barra.y - 4);
             }
         });
         ctx.restore();
@@ -1405,6 +1868,9 @@ function renderGraficoBarra(instancia, canvasId, labels, dados, cor, onCliqueLab
     var parcialIdx = (extra && typeof extra.parcialIdx === "number") ? extra.parcialIdx : -1;
     var fundo = labels.map(function(_, i) { return i === parcialIdx ? hexParaRgba(cor, 0.35) : cor; });
     var ctx = document.getElementById(canvasId).getContext("2d");
+    var textosRotulo = (extra && extra.rotulos) ? extra.rotulos : dados.map(String);
+    var maiorTexto = textosRotulo.reduce(function(m, t) { return Math.max(m, String(t).length); }, 0);
+    var folgaDireita = horizontal ? Math.max(18, Math.round(maiorTexto * 7 + 16)) : 8;
     return new Chart(ctx, {
         type: "bar",
         data: {
@@ -1416,18 +1882,26 @@ function renderGraficoBarra(instancia, canvasId, labels, dados, cor, onCliqueLab
                 borderColor: cor,
                 borderWidth: 1,
                 borderRadius: 4,
-                maxBarThickness: horizontal ? 24 : 34
+                maxBarThickness: (extra && extra.espessura) || (horizontal ? 24 : 34),
+                rotulos: (extra && extra.rotulos) || null
             }]
         },
         plugins: [pluginRotulosValor],
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { right: folgaDireita } },
             plugins: {
                 legend: { display: false },
                 tooltip: {
                     callbacks: {
-                        afterLabel: function(c) { return c.dataIndex === parcialIdx ? "Mês em andamento (parcial)" : undefined; }
+                        label: function(c) { return (extra && extra.rotulos) ? extra.rotulos[c.dataIndex] : (c.dataset.label + ": " + c.formattedValue); },
+                        afterLabel: function(c) {
+                            var out = [];
+                            if (c.dataIndex === parcialIdx) out.push("Mês em andamento (parcial)");
+                            if (extra && extra.detalhes && extra.detalhes[c.dataIndex]) out.push(extra.detalhes[c.dataIndex]);
+                            return out.length ? out : undefined;
+                        }
                     }
                 }
             },
@@ -1496,6 +1970,10 @@ function limparFiltros() {
     document.getElementById("filtro-periodo").value = "6";
     document.getElementById("filtro-busca").value = "";
     document.getElementById("opt-apenas-abertos").checked = false;
+    if (document.getElementById("filtro-tempo-faixa")) document.getElementById("filtro-tempo-faixa").value = "all";
+    if (document.getElementById("filtro-tempo-min")) document.getElementById("filtro-tempo-min").value = "";
+    if (document.getElementById("filtro-tempo-max")) document.getElementById("filtro-tempo-max").value = "";
+    document.getElementById("opt-ocultar-mes-atual").checked = false;
     MULTISEL_KEYS.forEach(function(k) {
         var msSt = getMsEstado(k);
         msSt.values = [];
@@ -1512,31 +1990,35 @@ function exportarExcel() {
     var lista = st.filtrados || [];
     if (lista.length === 0) { alert("Não há itens filtrados para exportar."); return; }
     var temColunasExtrasRoadmap = Boolean(cfg.mostrarSprint || cfg.mostrarDataLimite);
-    var cabecalhos = ["Ticket", "Criada em", "Cliente", cfg.mostrarSprint ? "Tipo" : "Assunto", "Resumo", "Relator", "Responsável", "Prioridade"];
-    if (!temColunasExtrasRoadmap) cabecalhos.push("Status");
+    var cabecalhos = ["Ticket", "Criada em", "Cliente"].concat(cfg.mostrarSprint ? ["Tipo", "Assunto"] : ["Assunto"]).concat(["Resumo", "Relator", "Responsável", "Prioridade"]);
+    if (!temColunasExtrasRoadmap) cabecalhos.push("Tempo", "Status");
     if (cfg.mostrarSprint) cabecalhos.push("Sprint");
     if (cfg.mostrarDataLimite) cabecalhos.push("Data limite");
-    if (temColunasExtrasRoadmap) cabecalhos.push("Status");
+    if (temColunasExtrasRoadmap) cabecalhos.push("Tempo", "Status");
     var htmlCabecalho = cabecalhos.map(function(col) {
         return '<th style="background:#1d2226;color:#ffffff;font-weight:bold;border:1px solid #d0d7de;padding:6px 10px;text-align:left;">' + escaparHtml(col) + "</th>";
     }).join("");
     var htmlLinhas = lista.map(function(it) {
         var f = it.fields || {};
         var statusNome = f.status ? f.status.name : "-";
+        var tempoFmt = obterInfoSubtarefas(it.key, st).totalFormatted;
         var celulas = [
             it.key || "",
             formatarDataSimples(f.created),
-            extrairCliente(f),
+            extrairCliente(f)
+        ];
+        if (cfg.mostrarSprint) celulas.push(extrairTipoIssue(f));
+        celulas.push(
             extrairCategoria(f, baseAtivaId),
             (f.summary || "").replace(/[\r\n]+/g, " "),
             extrairRelator(f),
             extrairResponsavel(f, baseAtivaId),
             extrairPrioridade(f)
-        ];
-        if (!temColunasExtrasRoadmap) celulas.push(statusNome);
+        );
+        if (!temColunasExtrasRoadmap) celulas.push(tempoFmt, statusNome);
         if (cfg.mostrarSprint) celulas.push(extrairSprint(f));
         if (cfg.mostrarDataLimite) celulas.push(formatarDataSimples(f.duedate));
-        if (temColunasExtrasRoadmap) celulas.push(statusNome);
+        if (temColunasExtrasRoadmap) celulas.push(tempoFmt, statusNome);
         return "<tr>" + celulas.map(function(val) {
             return '<td style="border:1px solid #d0d7de;padding:5px 10px;vertical-align:top;">' + escaparHtml(val) + "</td>";
         }).join("") + "</tr>";
@@ -1662,10 +2144,14 @@ function atualizarInfoRecorte(totalFiltrado) {
     });
     if (document.getElementById("filtro-busca").value.trim()) ativos++;
     if (document.getElementById("opt-apenas-abertos").checked) ativos++;
+    if ((document.getElementById("filtro-tempo-faixa") || {}).value !== "all") ativos++;
+    if (((document.getElementById("filtro-tempo-min") || {}).value || "").trim() !== "") ativos++;
+    if (((document.getElementById("filtro-tempo-max") || {}).value || "").trim() !== "") ativos++;
     var palavra = baseAtivaId === "roadmap" ? "itens" : "atividades";
     var txt = "Mostrando " + totalFiltrado + " de " + totalBase + " " + palavra + " · " + periodo;
     var ocultaAtual = document.getElementById("opt-ocultar-mes-atual").checked;
     document.getElementById("chip-mes-atual").classList.toggle("on", ocultaAtual);
+    document.getElementById("chip-apenas-abertos").classList.toggle("on", document.getElementById("opt-apenas-abertos").checked);
     if (ocultaAtual) txt += " · sem o mês atual";
     if (ativos > 0) txt += " · " + ativos + (ativos === 1 ? " filtro ativo" : " filtros ativos");
     el.textContent = txt;
@@ -1762,11 +2248,7 @@ function aplicarFiltrosERenderizar() {
         if (!correspondeMultiselectValor("mes", m)) return false;
         if (!correspondeMultiselectCascata("cliente", f, CAMPO_CLIENTE, optsCliente)) return false;
         if (cfg.mostrarCategoriaTopo) {
-            if (baseAtivaId === "sustentacao") {
-                if (!correspondeMultiselectCascata("categoria", f, CAMPO_ASSUNTO, { rotuloSemSubclasse: "Não informado" })) return false;
-            } else if (!correspondeMultiselectValor("categoria", categoriaItem)) {
-                return false;
-            }
+            if (!correspondeMultiselectCascata("categoria", f, CAMPO_ASSUNTO, { rotuloSemSubclasse: "Não informado" })) return false;
         }
         if (cfg.mostrarTipoLista && !correspondeMultiselectValor("tipo", tipoIssue)) return false;
         if (!correspondeMultiselectValor("relator", relator)) return false;
@@ -1780,8 +2262,12 @@ function aplicarFiltrosERenderizar() {
         }
         if (apenasAbertos && ehConcluido(status)) return false;
         if (termoBusca && key.indexOf(termoBusca) === -1 && resumo.indexOf(termoBusca) === -1 && relator.toLowerCase().indexOf(termoBusca) === -1 && responsavel.toLowerCase().indexOf(termoBusca) === -1 && tipoIssue.toLowerCase().indexOf(termoBusca) === -1 && sprintTexto.toLowerCase().indexOf(termoBusca) === -1 && origemInfo.textoCompleto.toLowerCase().indexOf(termoBusca) === -1) return false;
+        var segItem = obterInfoSubtarefas(it.key, st).totalSeconds || 0;
+        if (!correspondeFiltroTempo(segItem)) return false;
         return true;
     });
+    filtrados = ordenarLista(filtrados, st);
+    renderCabecalhoTabela(produtoAtivoId, baseAtivaId);
     st.filtrados = filtrados;
     salvarEstadoControlesNaContexto(produtoAtivoId, baseAtivaId);
     atualizarChipContextoIA();
@@ -1792,9 +2278,11 @@ function aplicarFiltrosERenderizar() {
             mapaMesBase[m] = (mapaMesBase[m] || 0) + 1;
         }
     });
-    var somaIdadeAbertos = 0, qtdAbertos = 0;
+    var idadesAbertos = [], qtdAbertos = 0;
     var tabela = document.getElementById("tabela-chamados");
     tabela.innerHTML = "";
+    var colunasVisiveis = obterColunasVisiveis(cfg);
+    var linhasHtml = [];
     filtrados.forEach(function(it) {
         var f = it.fields || {};
         var m = f.created ? chaveMes(f.created) : "-";
@@ -1811,45 +2299,63 @@ function aplicarFiltrosERenderizar() {
         mapaCliente[cliente] = (mapaCliente[cliente] || 0) + 1;
         mapaCategoria[categoria] = (mapaCategoria[categoria] || 0) + 1;
         mapaStatus[status] = (mapaStatus[status] || 0) + 1;
-        if (aberto) { qtdAbertos++; somaIdadeAbertos += idade; }
+        if (aberto) { qtdAbertos++; idadesAbertos.push(idade); }
         var attrPrio = classePrioridade(prioridade);
-        var attrTipo = classeTipoRoadmap(categoria, baseAtivaId);
+        var tipoLinha = extrairTipoIssue(f);
+        var attrTipo = classeTipoRoadmap(tipoLinha, baseAtivaId);
         var attrStatus = classeStatus(status);
         var infoOrigem = obterInfoOrigem(f);
         var badgeOrigem = renderBadgeOrigem(infoOrigem);
-        var linhaHtml =
-            "<tr>" +
-                '<td><a href="' + escaparAttr(url) + "/browse/" + escaparAttr(it.key) + '" target="_blank">' + escaparHtml(it.key) + "</a></td>" +
-                "<td>" + escaparHtml(criada) + "</td>" +
-                "<td>" + escaparHtml(cliente) + "</td>" +
-                "<td" + attrTipo + ">" + escaparHtml(categoria) + "</td>" +
-                "<td>" + escaparHtml(f.summary || "") + badgeOrigem + "</td>" +
-                "<td>" + escaparHtml(relator) + "</td>" +
-                "<td>" + escaparHtml(responsavel) + "</td>" +
-                "<td" + attrPrio + ">" + escaparHtml(prioridade) + "</td>";
-        if (cfg.mostrarSprint) {
-            linhaHtml += "<td>" + escaparHtml(extrairSprint(f)) + "</td>";
-        }
-        if (cfg.mostrarDataLimite) {
-            linhaHtml += "<td>" + escaparHtml(formatarDataSimples(f.duedate)) + "</td>";
-        }
-        linhaHtml += "<td" + attrStatus + ">" + escaparHtml(status) + "</td></tr>";
-        tabela.innerHTML += linhaHtml;
+        var infoTempo = obterInfoSubtarefas(it.key, st);
+        var celulaTempo = infoTempo.totalFormatted !== "-"
+            ? '<button type="button" class="tempo-link" onclick="abrirModalSubtarefas(\'' + escaparAttr(it.key) + '\')" title="Ver detalhamento das subtarefas">' + escaparHtml(infoTempo.totalFormatted) + "</button>"
+            : '<span class="tempo-vazio">-</span>';
+        var celulasPorCol = {
+            key: '<td><a href="' + escaparAttr(url) + "/browse/" + escaparAttr(it.key) + '" target="_blank">' + escaparHtml(it.key) + "</a></td>",
+            criada: "<td>" + escaparHtml(criada) + "</td>",
+            cliente: "<td>" + escaparHtml(cliente) + "</td>",
+            categoria: baseAtivaId === "roadmap" ? ("<td" + attrTipo + ">" + escaparHtml(tipoLinha) + "</td>") : ("<td>" + escaparHtml(categoria) + "</td>"),
+            assunto: "<td>" + escaparHtml(categoria) + "</td>",
+            resumo: "<td>" + escaparHtml(f.summary || "") + "</td>",
+            origem: '<td class="col-origem">' + badgeOrigem.trim() + "</td>",
+            relator: "<td>" + escaparHtml(relator) + "</td>",
+            responsavel: "<td>" + escaparHtml(responsavel) + "</td>",
+            prioridade: "<td" + attrPrio + ">" + escaparHtml(prioridade) + "</td>",
+            sprint: "<td>" + escaparHtml(extrairSprint(f)) + "</td>",
+            datalimite: "<td>" + escaparHtml(formatarDataSimples(f.duedate)) + "</td>",
+            tempo: "<td>" + celulaTempo + "</td>",
+            status: "<td" + attrStatus + ">" + escaparHtml(status) + "</td>"
+        };
+        linhasHtml.push("<tr>" + colunasVisiveis.map(function(c) { return celulasPorCol[c.id] || "<td></td>"; }).join("") + "</tr>");
     });
-    var totalColunas = 9 + (cfg.mostrarSprint ? 1 : 0) + (cfg.mostrarDataLimite ? 1 : 0);
+    var totalColunas = colunasVisiveis.length;
+    if (linhasHtml.length) tabela.innerHTML = linhasHtml.join("");
+    document.getElementById("contagem-tabela").textContent = filtrados.length + (filtrados.length === 1 ? " registro" : " registros");
     if (filtrados.length === 0) {
         tabela.innerHTML = '<tr><td colspan="' + totalColunas + '" style="text-align:center;">' + escaparHtml(cfg.vazioTabela) + '</td></tr>';
     }
     var mesesOrdenados = Object.keys(mapaMesBase).sort();
     var topMes = topEntradas(mapaMesBase, 1, false)[0];
     var topCli = topClientesReais(mapaCliente, 1)[0];
-    var topCat = topEntradas(mapaCategoria, 1, baseAtivaId === "sustentacao" ? ocultarNaoInfo : false)[0];
+    var topCat = topEntradas(mapaCategoria, 1, ocultarNaoInfo)[0];
     var momTexto = calcularMoMJusto(base, mesesOrdenados, mapaMesBase);
-    var mediaAging = qtdAbertos > 0 ? Math.round(somaIdadeAbertos / qtdAbertos) : 0;
+    var agingInfo = calcularMedianaSemAtipicos(idadesAbertos);
+    var medianaAging = agingInfo.mediana;
     var naoReais = resumoClientesNaoReais(mapaCliente);
     document.getElementById("kpi-total").innerText = filtrados.length;
     document.getElementById("kpi-mom").innerText = momTexto;
-    document.getElementById("kpi-top-mes").innerText = topMes ? (rotuloMes(topMes.chave) + " (" + topMes.qtd + ")") : "-";
+    var concluidosLista = filtrados.filter(function(it) { var f = it.fields || {}; return ehEntregue(f.status ? f.status.name : ""); });
+    var pctConc = filtrados.length > 0 ? Math.round((concluidosLista.length / filtrados.length) * 100) : 0;
+    var leadSomaDias = 0, leadQtd = 0;
+    concluidosLista.forEach(function(it) {
+        var f = it.fields || {};
+        if (f.created && f.resolutiondate) {
+            var dLead = (new Date(f.resolutiondate).getTime() - new Date(f.created).getTime()) / 86400000;
+            if (dLead >= 0) { leadSomaDias += dLead; leadQtd++; }
+        }
+    });
+    document.getElementById("kpi-top-mes").innerText = concluidosLista.length + " (" + pctConc + "%)";
+    document.getElementById("kpi-conc-sub").innerText = leadQtd > 0 ? ("Lead time médio: " + Math.round(leadSomaDias / leadQtd) + " dias") : ("de " + filtrados.length + " itens filtrados");
     document.getElementById("kpi-top-cliente").innerText = topCli ? (topCli.chave + " (" + topCli.qtd + ")") : "-";
     document.getElementById("kpi-cliente-sub").innerText = naoReais.total > 0 ? ("Clientes reais · exclui " + naoReais.total + " internos/gerais") : "Mais recorrências";
     document.getElementById("kpi-top-categoria").innerText = topCat ? (topCat.chave + " (" + topCat.qtd + ")") : "-";
@@ -1857,17 +2363,25 @@ function aplicarFiltrosERenderizar() {
     var lim = cfg.agingLimites;
     agingEl.className = "number";
     if (qtdAbertos > 0) {
-        if (mediaAging > lim.critico) agingEl.classList.add("aging-crit");
-        else if (mediaAging > lim.atencao) agingEl.classList.add("aging-warn");
+        if (medianaAging > lim.critico) agingEl.classList.add("aging-crit");
+        else if (medianaAging > lim.atencao) agingEl.classList.add("aging-warn");
     }
-    agingEl.innerText = qtdAbertos > 0 ? (mediaAging + " dias") : "0 dias";
-    agingEl.parentElement.title = "Neutro até " + lim.atencao + " dias · amarelo até " + lim.critico + " dias · vermelho acima";
-    document.getElementById("kpi-abertos-qtd").innerText = qtdAbertos + " em aberto · alerta acima de " + lim.atencao + " dias";
+    agingEl.innerText = qtdAbertos > 0 ? (medianaAging + (medianaAging === 1 ? " dia" : " dias")) : "0 dias";
+    agingEl.parentElement.title = "Mediana da idade dos itens em aberto" + (agingInfo.excluidos > 0 ? (", sem " + agingInfo.excluidos + (agingInfo.excluidos === 1 ? " item atípico" : " itens atípicos") + " (acima de " + Math.round(agingInfo.limite) + " dias; o mais antigo tem " + agingInfo.maximo + ")") : "") + ". Neutro até " + lim.atencao + " dias · amarelo até " + lim.critico + " dias · vermelho acima";
+    document.getElementById("kpi-abertos-qtd").innerText = qtdAbertos + (qtdAbertos === 1 ? " item em aberto" : " itens em aberto") + (agingInfo.excluidos > 0 ? (" · " + agingInfo.excluidos + (agingInfo.excluidos === 1 ? " atípico fora" : " atípicos fora")) : "");
     atualizarInfoRecorte(filtrados.length);
     atualizarMaisFiltros();
+    renderChipsFiltros();
     var topClientesLista = topClientesReais(mapaCliente, 6);
-    document.getElementById("nota-clientes").innerText = naoReais.total > 0 ? ("Fora do ranking: " + naoReais.texto) : "";
-    var topCategoriasLista = topEntradas(mapaCategoria, 6, baseAtivaId === "sustentacao" ? ocultarNaoInfo : false);
+    document.getElementById("nota-clientes").innerText = "";
+    var indCli = document.getElementById("ind-clientes");
+    if (naoReais.total > 0 && filtrados.length > 0) {
+        var pctSem = Math.round((naoReais.total / filtrados.length) * 100);
+        indCli.innerHTML = "<strong>" + pctSem + "%</strong><span>sem cliente específico</span><span class=\"cli-det\">" + escaparHtml(naoReais.texto) + " · ranking considera só clientes reais</span>";
+    } else {
+        indCli.innerHTML = "";
+    }
+    var topCategoriasLista = topEntradas(mapaCategoria, 6, ocultarNaoInfo);
     var mesAtualIdx = mesesOrdenados.indexOf(mesAtualChave);
     var rotulosMeses = mesesOrdenados.map(function(m, i) { return i === mesAtualIdx ? (rotuloMes(m) + "*") : rotuloMes(m); });
     var mapaChavePorRotulo = {};
@@ -1876,9 +2390,10 @@ function aplicarFiltrosERenderizar() {
     var mesesSpark = temParcialSpark ? mesesOrdenados.slice(0, -1) : mesesOrdenados;
     var rotulosSpark = temParcialSpark ? rotulosMeses.slice(0, -1) : rotulosMeses;
     var sufixoSpark = temParcialSpark ? " (fechados)" : "";
-    desenharTopMeses("spark-topmes", topEntradas(mapaMesBase, 3, false), mesAtualChave);
+    
     atualizarSparklines([
         { id: "spark-hero", valores: serieMensal(filtrados, mesesSpark), rotulos: rotulosSpark, cor: baseAtivaId === "roadmap" ? "#9b8cf0" : "#2fbf7f", legenda: "Volume por mês" + sufixoSpark },
+        { id: "spark-topmes", valores: serieMensal(filtrados, mesesSpark, function(f) { return ehEntregue(f.status ? f.status.name : ""); }), rotulos: rotulosSpark, cor: "#6aa8ff", legenda: "Concluídos por mês de criação" + sufixoSpark },
         { id: "spark-aging", valores: serieMensal(filtrados, mesesSpark, function(f) { return !ehConcluido(f.status ? f.status.name : "Sem status"); }), rotulos: rotulosSpark, cor: "#f2c94c", legenda: "Abertos por mês de criação" + sufixoSpark },
         { id: "spark-cliente", valores: topCli ? serieMensal(filtrados, mesesSpark, function(f) { return extrairCliente(f) === topCli.chave; }) : [], rotulos: rotulosSpark, cor: "#2fbf7f", legenda: topCli ? (topCli.chave + " por mês" + sufixoSpark) : "" },
         { id: "spark-categoria", valores: topCat ? serieMensal(filtrados, mesesSpark, function(f) { return extrairCategoria(f, baseAtivaId) === topCat.chave; }) : [], rotulos: rotulosSpark, cor: "#ff9a76", legenda: topCat ? (topCat.chave + " por mês" + sufixoSpark) : "" }
@@ -1901,40 +2416,48 @@ function aplicarFiltrosERenderizar() {
         function(label) { alternarFiltroMultiselect("cliente", label); }, true
     );
     var modo3 = document.getElementById("modo-grafico-3").value;
+    if (modo3 !== "tendencia") modo3 = "categoria";
+    sincronizarSegmentadoGrafico3(modo3, cfg);
     var notaG3 = document.getElementById("nota-grafico3");
     notaG3.innerText = "";
     var titulo3 = document.getElementById("titulo-grafico-3");
-    if (modo3 === "status") {
-        titulo3.innerText = "Por Status";
-        var topStatusLista = topEntradas(mapaStatus, 7, false);
-        definirAlturaGrafico3(240);
-        chartTerceiro = renderGraficoBarra(
-            chartTerceiro, "chartTerceiro",
-            topStatusLista.map(function(x) { return x.chave; }),
-            topStatusLista.map(function(x) { return x.qtd; }),
-            "#9b8cf0",
-            function(label) { alternarFiltroMultiselect("status", label); }
-        );
-    } else if (modo3 === "tendencia") {
+    var tempoAgrupado = agruparCaudaTempo(calcularRankingTempoPorTipo(filtrados, st), 0.02);
+    var alturaTempo = alturaParaBarras(tempoAgrupado.lista.length);
+    if (modo3 === "tendencia") {
         titulo3.innerText = "Evolução mensal: top 4 " + cfg.modoCatLabel.toLowerCase();
-        definirAlturaGrafico3(260);
+        definirAlturaGrafico3(Math.max(260, alturaTempo));
         if (filtrados.length > 0 && mesesOrdenados.length > 0 && mesesOrdenados[mesesOrdenados.length - 1] === mesAtualChave) notaG3.innerText = "Trecho tracejado = mês em andamento (parcial), ainda não comparável com os meses fechados.";
         chartTerceiro = renderGraficoLinhas(
             chartTerceiro, "chartTerceiro",
-            mesesOrdenados, topEntradas(mapaCategoria, 4, baseAtivaId === "sustentacao" ? ocultarNaoInfo : false), base, baseAtivaId
+            mesesOrdenados, topEntradas(mapaCategoria, 4, ocultarNaoInfo), base, baseAtivaId
         );
     } else {
         titulo3.innerText = cfg.grafico3TituloCat;
-        var alvoFiltroCat = baseAtivaId === "roadmap" ? "tipo" : "categoria";
-        definirAlturaGrafico3(alturaParaBarras(topCategoriasLista.length));
+        var alvoFiltroCat = "categoria";
+        definirAlturaGrafico3(Math.max(alturaParaBarras(topCategoriasLista.length), alturaTempo));
         chartTerceiro = renderGraficoBarra(
             chartTerceiro, "chartTerceiro",
             topCategoriasLista.map(function(x) { return x.chave; }),
             topCategoriasLista.map(function(x) { return x.qtd; }),
             "#ff9a76",
-            function(label) { alternarFiltroMultiselect(alvoFiltroCat, label); }, true
+            function(label) { alternarFiltroMultiselect(alvoFiltroCat, label); }, true,
+            { espessura: topCategoriasLista.length <= 4 ? 38 : 24 }
         );
     }
+    document.getElementById("nota-tempo").innerText = "";
+    document.getElementById("hint-tempo").innerText = tempoAgrupado.total > 0 ? ("Total apontado: " + formatarSegundosCurto(tempoAgrupado.total)) : "Soma das subtarefas";
+    chartTempo = renderGraficoBarra(
+        chartTempo, "chartTempo",
+        tempoAgrupado.lista.map(function(x) { return x.etapa; }),
+        tempoAgrupado.lista.map(function(x) { return x.horas; }),
+        "#9b8cf0",
+        null,
+        true,
+        {
+            rotulos: tempoAgrupado.lista.map(function(x) { return x.rotuloTempo; }),
+            detalhes: tempoAgrupado.lista.map(function(x) { return x.detalhe || ""; })
+        }
+    );
 }
 function formatarTextoIA(texto) {
     var safe = String(texto || "")
@@ -2020,7 +2543,8 @@ function limparChatIA() {
     st.chatHtml = stream.innerHTML;
     document.getElementById("ia-pergunta").focus();
 }
-function montarResumoExatoCompleto(listaFiltrados, viewAlvo, cfg) {
+function montarResumoExatoCompleto(listaFiltrados, viewAlvo, cfg, stRef) {
+    var st = stRef || getEstadoAtivo();
     var totaisResponsavel = {};
     var totaisRelator = {};
     var totaisPrioridade = {};
@@ -2036,6 +2560,7 @@ function montarResumoExatoCompleto(listaFiltrados, viewAlvo, cfg) {
     var porMesECliente = {};
     var porMesEStatus = {};
     var mesAtual = chaveMesAtual();
+    var totalSegundosSubtarefas = 0;
 
     listaFiltrados.forEach(function(it) {
         var f = it.fields || {};
@@ -2050,6 +2575,7 @@ function montarResumoExatoCompleto(listaFiltrados, viewAlvo, cfg) {
         var m = f.created ? chaveMes(f.created) : "Sem data";
         var aberto = !ehConcluido(stNome);
         var idade = calcularIdadeDias(f.created);
+        totalSegundosSubtarefas += obterInfoSubtarefas(it.key, st).totalSeconds;
 
         totaisResponsavel[resp] = (totaisResponsavel[resp] || 0) + 1;
         totaisRelator[rel] = (totaisRelator[rel] || 0) + 1;
@@ -2112,11 +2638,17 @@ function montarResumoExatoCompleto(listaFiltrados, viewAlvo, cfg) {
         };
     });
 
+    var totalMin = Math.round(totalSegundosSubtarefas / 60);
+    var hSub = Math.floor(totalMin / 60);
+    var mSub = totalMin % 60;
+    var tempoSubTotalFmt = totalMin === 0 ? "-" : (hSub > 0 && mSub > 0 ? (hSub + "h " + mSub + "m") : (hSub > 0 ? (hSub + "h") : (mSub + "m")));
+
     var resumo = {
         base: cfg.iaContexto,
         produto: cfg.produtoNome,
         projeto: cfg.projetoKey,
         totalFiltrados: listaFiltrados.length,
+        tempoSubtarefasTotal: tempoSubTotalFmt,
         mesAtualChave: mesAtual,
         ocultouMesAtual: document.getElementById("opt-ocultar-mes-atual").checked,
         apenasAbertos: document.getElementById("opt-apenas-abertos").checked,
@@ -2133,10 +2665,9 @@ function montarResumoExatoCompleto(listaFiltrados, viewAlvo, cfg) {
         porStatus: totaisStatus,
         porOrigem: totaisOrigem
     };
-    if (viewAlvo === "sustentacao") {
-        resumo.porFuncionalidade = totaisCategoria;
-    } else {
-        resumo.porTipoItem = totaisCategoria;
+    resumo.porFuncionalidade = totaisCategoria;
+    if (viewAlvo !== "sustentacao") {
+        resumo.porTipoItem = totaisTipoIssue;
         resumo.porSprint = totaisSprint;
     }
     return resumo;
@@ -2222,7 +2753,7 @@ function executarAnaliseIA(perguntaOverride) {
         inputEl.value = "";
     }
 
-    var resumoExato = montarResumoExatoCompleto(st.filtrados, viewAlvo, cfg);
+    var resumoExato = montarResumoExatoCompleto(st.filtrados, viewAlvo, cfg, st);
     var amostra = selecionarAmostraRepresentativa(st.filtrados, viewAlvo, cfg, 140);
     var payloadChamados = amostra.map(function(it) {
         var f = it.fields || {};
@@ -2238,12 +2769,13 @@ function executarAnaliseIA(perguntaOverride) {
             prioridade: extrairPrioridade(f),
             status: f.status ? f.status.name : "Sem status",
             origem: origemInfo.textoCompleto,
+            tempoSubtarefas: obterInfoSubtarefas(it.key, st).totalFormatted,
             idade: calcularIdadeDias(f.created),
             resumo: (f.summary || "").replace(/[\r\n]+/g, " ")
         };
-        if (viewAlvo === "sustentacao") item.funcionalidade = extrairCategoria(f, viewAlvo);
-        else {
-            item.tipo = extrairCategoria(f, viewAlvo);
+        item.funcionalidade = extrairCategoria(f, viewAlvo);
+        if (viewAlvo !== "sustentacao") {
+            item.tipo = extrairTipoIssue(f);
             item.sprint = extrairSprint(f);
             item.dataLimite = formatarDataSimples(f.duedate);
         }
@@ -2310,7 +2842,13 @@ function buscarChamados(prodId, viewId) {
     var email = (localStorage.getItem("jira_email") || document.getElementById("cfg-email").value || "").trim();
     var token = (localStorage.getItem("jira_token") || document.getElementById("cfg-token").value || "").trim();
     var jql = (ehContextoAtual ? document.getElementById("cfg-jql").value.trim() : st.jql) || cfg.jqlPadrao;
+    if (jqlEstrangeira(jql, vAlvo)) {
+        jql = cfg.jqlPadrao;
+        try { localStorage.removeItem(cfg.jqlStorageKey); } catch (e) {}
+        if (ehContextoAtual) document.getElementById("cfg-jql").value = jql;
+    }
     st.jql = jql;
+    var aindaAtivo = function() { return pAlvo === produtoAtivoId && vAlvo === baseAtivaId; };
     st.statusTexto = "Sincronizando " + cfg.iaContexto + " com o Jira...";
     if (ehContextoAtual) {
         document.getElementById("ultima-atualizacao").innerText = st.statusTexto;
@@ -2320,24 +2858,27 @@ function buscarChamados(prodId, viewId) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: url, email: email, token: token, jql: jql })
     })
-    .then(function(resp) { return resp.json().then(function(data) { if (!resp.ok || data.error) throw new Error(data.error || ("Erro " + resp.status)); return data.issues || []; }); })
-    .then(function(issues) {
+    .then(function(resp) { return resp.json().then(function(data) { if (!resp.ok || data.error) throw new Error(data.error || ("Erro " + resp.status)); return data; }); })
+    .then(function(data) {
+        var issues = data.issues || [];
         st.issues = issues;
+        st.subtaskTimes = data.subtaskTimes || {};
         var agoraStr = new Date().toLocaleTimeString("pt-PT");
         st.salvoEm = agoraStr;
-        st.statusTexto = "Atualizado às " + agoraStr + " • Base: " + st.issues.length + " itens";
-        try { localStorage.setItem(cfg.cacheKey, JSON.stringify({ salvoEm: agoraStr, issues: issues })); } catch (e) {}
-        if (ehContextoAtual) {
+        var extraCw = data.clockworkConfigured ? (" • Clockwork: " + (data.worklogsCount || 0) + " worklogs") : "";
+        st.statusTexto = "Atualizado às " + agoraStr + " • Base: " + st.issues.length + " itens" + extraCw;
+        try { localStorage.setItem(cfg.cacheKey, JSON.stringify({ salvoEm: agoraStr, issues: issues, subtaskTimes: st.subtaskTimes })); } catch (e) {}
+        if (aindaAtivo()) {
             document.getElementById("ultima-atualizacao").innerText = st.statusTexto;
             aplicarFiltrosERenderizar();
         }
     })
     .catch(function(err) {
         st.statusTexto = "Aguardando configuração...";
-        if (ehContextoAtual) {
+        if (aindaAtivo()) {
             document.getElementById("ultima-atualizacao").innerText = st.statusTexto;
             if (!token) document.getElementById("config-box").style.display = "block";
-            var cols = 9 + (cfg.mostrarSprint ? 1 : 0) + (cfg.mostrarDataLimite ? 1 : 0);
+            var cols = obterColunasVisiveis(cfg).length;
             document.getElementById("tabela-chamados").innerHTML = '<tr><td colspan="' + cols + '" style="color:#ff8f73;text-align:center;">⚠️ ' + escaparHtml(err.message) + '</td></tr>';
         }
     });
@@ -2353,6 +2894,7 @@ function garantirDadosContexto(pAlvo, vAlvo) {
             var parsed = JSON.parse(rawCache);
             if (parsed && Array.isArray(parsed.issues) && parsed.issues.length > 0) {
                 st.issues = parsed.issues;
+                st.subtaskTimes = parsed.subtaskTimes || {};
                 st.salvoEm = parsed.salvoEm || "";
                 st.statusTexto = "Cache local (" + st.salvoEm + ") • Base: " + st.issues.length + " itens";
                 if (pAlvo === produtoAtivoId && vAlvo === baseAtivaId) {
@@ -2387,7 +2929,12 @@ document.addEventListener("keydown", function(e) {
     if (e.key === "Escape") {
         if (multiselectAbertoKey) fecharMultiselects();
         fecharMenuMobile();
+        fecharModalSubtarefas();
     }
+});
+document.getElementById("btn-fechar-modal-sub").addEventListener("click", fecharModalSubtarefas);
+document.getElementById("modal-subtarefas").addEventListener("click", function(e) {
+    if (e.target.id === "modal-subtarefas") fecharModalSubtarefas();
 });
 document.getElementById("btn-toggle-sidebar").addEventListener("click", alternarColapsoSidebar);
 document.getElementById("btn-mobile-menu").addEventListener("click", alternarMenuMobile);
@@ -2403,6 +2950,51 @@ document.querySelectorAll(".view-btn").forEach(function(btn) {
     });
 });
 document.getElementById("btn-config").addEventListener("click", toggleConfig);
+document.getElementById("tabela-cabecalho").addEventListener("click", function(e) {
+    var th = e.target.closest ? e.target.closest("th[data-sort]") : null;
+    if (!th) return;
+    var col = th.getAttribute("data-sort");
+    var st = getEstadoAtivo();
+    var o = st.ordem || (st.ordem = { col: null, dir: "asc" });
+    var dirInicial = (col === "tempo" || col === "criada" || col === "key") ? "desc" : "asc";
+    var dirOposta = dirInicial === "desc" ? "asc" : "desc";
+    if (o.col !== col) { o.col = col; o.dir = dirInicial; }
+    else if (o.dir === dirInicial) { o.dir = dirOposta; }
+    else { o.col = null; o.dir = "asc"; }
+    aplicarFiltrosERenderizar();
+});
+document.getElementById("chips-filtros").addEventListener("click", function(e) {
+    var b = e.target.closest ? e.target.closest("button[data-i]") : null;
+    if (b) removerChip(chipsAtuais[parseInt(b.getAttribute("data-i"), 10)]);
+});
+document.getElementById("seg-grafico-3").addEventListener("click", function(e) {
+    var b = e.target.closest ? e.target.closest(".seg-btn") : null;
+    if (!b) return;
+    document.getElementById("modo-grafico-3").value = b.getAttribute("data-modo");
+    aplicarFiltrosERenderizar();
+});
+document.getElementById("btn-colunas").addEventListener("click", function(e) {
+    e.stopPropagation();
+    fecharMultiselects();
+    var pop = document.getElementById("pop-colunas");
+    var abrir = !pop.classList.contains("open");
+    fecharPopsSecundarios(null);
+    pop.classList.toggle("open", abrir);
+});
+document.getElementById("pop-colunas").addEventListener("click", function(e) { e.stopPropagation(); });
+document.querySelectorAll(".gear-btn").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        fecharMultiselects();
+        var pop = this.parentElement.querySelector(".gear-pop");
+        var abrir = !pop.classList.contains("open");
+        fecharPopsSecundarios(null);
+        pop.classList.toggle("open", abrir);
+    });
+});
+document.querySelectorAll(".gear-pop").forEach(function(p) { p.addEventListener("click", function(e) { e.stopPropagation(); }); });
+document.addEventListener("click", function(e) { fecharPopsSecundarios(e.target); });
+document.addEventListener("keydown", function(e) { if (e.key === "Escape") fecharPopsSecundarios(null); });
 document.getElementById("btn-ia").addEventListener("click", abrirPainelIA);
 document.getElementById("btn-expandir-ia").addEventListener("click", alternarExpandirIA);
 document.getElementById("btn-rodar-ia").addEventListener("click", function() { executarAnaliseIA(); });
@@ -2423,10 +3015,18 @@ document.getElementById("filtro-busca").addEventListener("input", aplicarFiltros
 ["opt-ocultar-nao-info", "opt-nivel-cascata", "opt-apenas-abertos"].forEach(function(id) {
     document.getElementById(id).addEventListener("change", aplicarFiltrosERenderizar);
 });
+["filtro-tempo-faixa", "filtro-tempo-min", "filtro-tempo-max"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) {
+        el.addEventListener("input", aplicarFiltrosERenderizar);
+        el.addEventListener("change", aplicarFiltrosERenderizar);
+    }
+});
 document.getElementById("cfg-jql").addEventListener("change", function() {
     var cfg = getCfgAtiva();
     var st = getEstadoAtivo();
     var novoJql = this.value.trim() || cfg.jqlPadrao;
+    if (jqlEstrangeira(novoJql, cfg.id)) novoJql = cfg.jqlPadrao;
     this.value = novoJql;
     st.jql = novoJql;
     localStorage.setItem(cfg.jqlStorageKey, novoJql);
@@ -2447,6 +3047,7 @@ window.addEventListener("load", function() {
                     var parsed = JSON.parse(rawCache);
                     if (parsed && Array.isArray(parsed.issues) && parsed.issues.length > 0) {
                         st.issues = parsed.issues;
+                        st.subtaskTimes = parsed.subtaskTimes || {};
                         st.salvoEm = parsed.salvoEm || "";
                         st.statusTexto = "Cache local (" + st.salvoEm + ") • Base: " + st.issues.length + " itens";
                     }
@@ -2462,8 +3063,9 @@ window.addEventListener("load", function() {
             if (stApi && stApi.jiraUrl && !localStorage.getItem("jira_url")) document.getElementById("cfg-url").value = stApi.jiraUrl;
             var temLocalAuth = Boolean(localStorage.getItem("jira_url") && localStorage.getItem("jira_email") && localStorage.getItem("jira_token"));
             if ((stApi && stApi.serverAuthConfigured) || temLocalAuth) {
-                buscarChamados(produtoAtivoId, baseAtivaId).then(function() {
-                    var outraBase = baseAtivaId === "sustentacao" ? "roadmap" : "sustentacao";
+                var baseInicial = baseAtivaId;
+                var outraBase = baseInicial === "sustentacao" ? "roadmap" : "sustentacao";
+                buscarChamados(produtoAtivoId, baseInicial).then(function() {
                     buscarChamados(produtoAtivoId, outraBase);
                 });
             } else {
