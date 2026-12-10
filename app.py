@@ -249,7 +249,7 @@ def _parsear_data_worklog(iniciado_str):
         return None
 
 
-def _buscar_worklogs_uma_issue(jira_url, headers, chave, corte_dt):
+def _buscar_worklogs_uma_issue(jira_url, headers, chave, corte_dt=None):
     itens = []
     start_at = 0
 
@@ -271,11 +271,13 @@ def _buscar_worklogs_uma_issue(jira_url, headers, chave, corte_dt):
             break
 
         for wl in lote:
-            dt_wl = _parsear_data_worklog(wl.get("started") or wl.get("created") or "")
-            if dt_wl is None or dt_wl >= corte_dt:
-                item_normalizado = dict(wl)
-                item_normalizado["issue"] = {"key": chave}
-                itens.append(item_normalizado)
+            if corte_dt is not None:
+                dt_wl = _parsear_data_worklog(wl.get("started") or wl.get("created") or "")
+                if dt_wl is not None and dt_wl < corte_dt:
+                    continue
+            item_normalizado = dict(wl)
+            item_normalizado["issue"] = {"key": chave}
+            itens.append(item_normalizado)
 
         total = data.get("total")
         start_at += len(lote)
@@ -287,12 +289,15 @@ def _buscar_worklogs_uma_issue(jira_url, headers, chave, corte_dt):
     return itens
 
 
-def buscar_worklogs_por_issues_jira(jira_url, headers, issue_keys, dias=45):
+def buscar_worklogs_por_issues_jira(jira_url, headers, issue_keys, dias=None):
     worklogs = []
     if not issue_keys:
         return worklogs
 
-    corte_dt = datetime.now(timezone.utc) - timedelta(days=dias)
+    corte_dt = None
+    if dias is not None and dias > 0:
+        corte_dt = datetime.now(timezone.utc) - timedelta(days=dias)
+
     chaves_unicas = sorted({k.strip() for k in issue_keys if k and k.strip()})
     max_workers = min(4, len(chaves_unicas)) or 1
 
@@ -395,7 +400,11 @@ def _executar_busca_jira_completa(jira_url, headers, jql, dias_worklog, clockwor
 
         if incluir_worklogs:
             chaves_subtarefas = [s.get("key") for s in subtarefas if s.get("key")]
-            worklogs = buscar_worklogs_por_issues_jira(jira_url, headers, chaves_subtarefas, dias=dias_worklog) if chaves_subtarefas else []
+            worklogs = (
+                buscar_worklogs_por_issues_jira(jira_url, headers, chaves_subtarefas, dias=dias_worklog)
+                if chaves_subtarefas
+                else []
+            )
             worklogs_lidos = len(worklogs)
             subtask_times = montar_mapa_tempo_subtarefas(todas_issues, subtarefas, worklogs)
         else:
@@ -472,11 +481,18 @@ def api_jira():
     forcar_atualizacao = bool(body.get("forceRefresh") or body.get("refresh"))
     incluir_worklogs = body.get("includeWorklogs", True) is not False
 
-    try:
-        dias_worklog = int(body.get("worklogDays") or os.environ.get("WORKLOG_DAYS") or 45)
-        dias_worklog = max(7, min(180, dias_worklog))
-    except (TypeError, ValueError):
-        dias_worklog = 45
+    raw_dias = body.get("worklogDays")
+    if raw_dias is None or str(raw_dias).strip() == "":
+        raw_dias = os.environ.get("WORKLOG_DAYS")
+
+    if raw_dias is None or str(raw_dias).strip() == "":
+        dias_worklog = None
+    else:
+        try:
+            dias_int = int(raw_dias)
+            dias_worklog = None if dias_int <= 0 else min(3650, dias_int)
+        except (TypeError, ValueError):
+            dias_worklog = None
 
     try:
         jira_url = normalizar_jira_url(body.get("url") or os.environ.get("JIRA_URL"))
