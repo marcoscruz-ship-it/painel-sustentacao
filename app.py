@@ -19,7 +19,6 @@ DEFAULT_JQL = (
     'AND issuetype not in subTaskIssueTypes() ORDER BY created DESC'
 )
 
-# Apenas o mínimo indispensável para os cards, gráficos e tabelas do painel
 CAMPOS_JIRA = [
     "summary",
     "status",
@@ -134,7 +133,7 @@ def _chamar_search_jql(jira_url, headers, jql, next_page_token=None, fields=None
         return json.loads(resp.read().decode("utf-8"))
 
 
-def buscar_issues_jira(jira_url, headers, jql, max_paginas=20, fields=None):
+def buscar_issues_jira(jira_url, headers, jql, max_paginas=8, fields=None):
     todas_issues = []
     next_page_token = None
     campos_alvo = fields if fields is not None else CAMPOS_JIRA
@@ -182,7 +181,7 @@ def buscar_subtarefas_por_pais(jira_url, headers, parent_keys):
     tamanho_lote = 75
     blocos = [lista_chaves[i : i + tamanho_lote] for i in range(0, len(lista_chaves), tamanho_lote)]
 
-    max_workers = min(8, len(blocos)) or 1
+    max_workers = min(4, len(blocos)) or 1
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         futuros = [pool.submit(_buscar_lote_subtarefas, jira_url, headers, bloco) for bloco in blocos]
         for fut in as_completed(futuros):
@@ -288,14 +287,14 @@ def _buscar_worklogs_uma_issue(jira_url, headers, chave, corte_dt):
     return itens
 
 
-def buscar_worklogs_por_issues_jira(jira_url, headers, issue_keys, dias=90):
+def buscar_worklogs_por_issues_jira(jira_url, headers, issue_keys, dias=45):
     worklogs = []
     if not issue_keys:
         return worklogs
 
     corte_dt = datetime.now(timezone.utc) - timedelta(days=dias)
     chaves_unicas = sorted({k.strip() for k in issue_keys if k and k.strip()})
-    max_workers = min(20, len(chaves_unicas)) or 1
+    max_workers = min(4, len(chaves_unicas)) or 1
 
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         futuros = {
@@ -386,7 +385,7 @@ def montar_mapa_tempo_subtarefas(issues_pai, subtarefas, worklogs):
 
 
 def _executar_busca_jira_completa(jira_url, headers, jql, dias_worklog, clockwork_token, incluir_worklogs=True):
-    todas_issues = buscar_issues_jira(jira_url, headers, jql, max_paginas=20, fields=CAMPOS_JIRA)
+    todas_issues = buscar_issues_jira(jira_url, headers, jql, max_paginas=8, fields=CAMPOS_JIRA)
     subtask_times = {}
     worklogs_lidos = 0
 
@@ -474,10 +473,10 @@ def api_jira():
     incluir_worklogs = body.get("includeWorklogs", True) is not False
 
     try:
-        dias_worklog = int(body.get("worklogDays") or os.environ.get("WORKLOG_DAYS") or 90)
-        dias_worklog = max(7, min(365, dias_worklog))
+        dias_worklog = int(body.get("worklogDays") or os.environ.get("WORKLOG_DAYS") or 45)
+        dias_worklog = max(7, min(180, dias_worklog))
     except (TypeError, ValueError):
-        dias_worklog = 90
+        dias_worklog = 45
 
     try:
         jira_url = normalizar_jira_url(body.get("url") or os.environ.get("JIRA_URL"))
